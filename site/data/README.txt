@@ -26,3 +26,31 @@ https://doi.org/10.13127/tinitaly/1.1
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Ritaglio e ricampionamento del rilievo originario. Quote assolute in
 decimetri, int16 little endian. Griglie 301×301 a 5 m e 401×401 a 30 m.
+
+Materiali fotografici di Poly Haven
+Tutti gli originali sono CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Le versioni WebP sono preparate con scripts/textures.mjs.
+
+sky.webp — Kloofendal 48d Partly Cloudy (Pure Sky), Greg Zaal e Jarod Guest.
+Emisfero superiore con riduzione della gamma dinamica.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+tiles.webp e tiles-normal.webp — Roof 09, Rob Tuytel.
+Colore e normali OpenGL ricampionati per le coperture.
+https://polyhaven.com/a/roof_09
+
+masonry.webp e masonry-normal.webp — Medieval Wall 02, Rob Tuytel.
+Colore e normali OpenGL ricampionati per muri di sponda e Castello.
+https://polyhaven.com/a/medieval_wall_02
+
+patina.webp — Worn Mossy Plasterwall, Amal Kumar.
+Colore ricampionato e usato per le variazioni di intonaco e pietra.
+https://polyhaven.com/a/worn_mossy_plasterwall
+
+soil.webp — Grass Path 2, Rob Tuytel.
+Colore ricampionato per il suolo e il prato della corte.
+https://polyhaven.com/a/grass_path_2
+
+branches.webp — Island Tree 03, Rico Cilliers e Rob Tuytel.
+Quattro gruppi di foglie composti a partire dalla texture con trasparenza.
+https://polyhaven.com/a/island_tree_03

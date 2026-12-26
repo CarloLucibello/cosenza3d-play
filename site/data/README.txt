@@ -1,4 +1,4 @@
-Cosenza3d · Prima demo del centro storico · 26 dicembre 2026
+Cosenza3d · Centro storico, Città 2000 e via degli Stadi · 26 dicembre 2026
 
 Coordinate locali in metri, EPSG:32633. X = E − 608550, Z = 4349660 − N.
 I file seguenti sono disponibili direttamente accanto a questo avviso.
@@ -15,10 +15,18 @@ Strade e fiumi riproiettati, larghezze stimate, superfici e vegetazione
 generate con il contributo delle sagome EUBUCCO e del rilievo TINITALY.
 https://www.openstreetmap.org/copyright
 
+ovest.json e ovest.webp
+EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap contributors, estratto
+Overpass del 26 dicembre 2026. Sagome riproiettate, altezze stimate,
+contesto semplificato, tracciati, attraversamenti e vegetazione generata.
+Superfici ricavate dai vettori e dalle pendenze TINITALY con scripts/ovest.py.
+Le fotografie di riferimento sono elencate in docs/places/via-stadi.md,
+docs/places/citta2000.md e docs/places/marulla.md nel repository.
+
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
-terrain.bin e valley.bin
+terrain.bin, valley.bin e ovest.bin
 Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023).
 TINITALY, a digital elevation model of Italy with a 10 meters cell size
 (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV).
@@ -26,6 +34,8 @@ https://doi.org/10.13127/tinitaly/1.1
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Ritaglio e ricampionamento del rilievo originario. Quote assolute in
 decimetri, int16 little endian. Griglie 301×301 a 5 m e 401×401 a 30 m.
+A ovest, 577×361 campioni a 5 m, centro UTM 33N E 606570, N 4351880.
+Raccordi locali al piano della rotatoria, dello stadio e del Campo Scuola.
 
 Materiali fotografici di Poly Haven
 Tutti gli originali sono CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/

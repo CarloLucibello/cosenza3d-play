@@ -1,4 +1,4 @@
-Cosenza3d · Centro storico, Città 2000 e via degli Stadi · 26 dicembre 2026
+Cosenza3d · Centro storico, Corso Mazzini, Città 2000 e via degli Stadi · 26 dicembre 2026
 
 Coordinate locali in metri, EPSG:32633. X = E − 608550, Z = 4349660 − N.
 I file seguenti sono disponibili direttamente accanto a questo avviso.
@@ -9,7 +9,7 @@ semplificate per il contesto, con esclusioni per i due monumenti principali.
 Nel centro gli isolati sono suddivisi in case con confini e piani stimati.
 https://docs.eubucco.com/latest/license/
 
-network.json, city.webp e valley.webp
+network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
 Strade e fiumi riproiettati, larghezze stimate, superfici e vegetazione
 generate con il contributo delle sagome EUBUCCO e del rilievo TINITALY.
@@ -33,7 +33,7 @@ TINITALY, a digital elevation model of Italy with a 10 meters cell size
 https://doi.org/10.13127/tinitaly/1.1
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Ritaglio e ricampionamento del rilievo originario. Quote assolute in
-decimetri, int16 little endian. Griglie 301×301 a 5 m e 401×401 a 30 m.
+decimetri, int16 little endian. Griglie 349×499 a 5 m e 401×401 a 30 m.
 A ovest, 577×361 campioni a 5 m, centro UTM 33N E 606570, N 4351880.
 Raccordi locali al piano della rotatoria, dello stadio e del Campo Scuola.
 

@@ -1,0 +1,8 @@
+{
+  "name": "Cosenza3d",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#152632",
+  "theme_color": "#172731",
+  "icons": [{"src": "drone.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

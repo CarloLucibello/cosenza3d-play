@@ -6,12 +6,13 @@ I file seguenti sono disponibili direttamente accanto a questo avviso.
 buildings.json e context.json
 EUBUCCO v0.2, Calabria ITF6, filtro IT078045. Sagome riproiettate,
 semplificate per il contesto, con esclusioni per i due monumenti principali.
+Nel centro gli isolati sono suddivisi in case con confini e piani stimati.
 https://docs.eubucco.com/latest/license/
 
 network.json, city.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
 Strade e fiumi riproiettati, larghezze stimate, superfici e vegetazione
-generate con il contributo delle sagome EUBUCCO.
+generate con il contributo delle sagome EUBUCCO e del rilievo TINITALY.
 https://www.openstreetmap.org/copyright
 
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili

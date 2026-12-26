@@ -13,6 +13,9 @@ network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
 Strade e fiumi riproiettati, larghezze stimate, superfici e vegetazione
 generate con il contributo delle sagome EUBUCCO e del rilievo TINITALY.
+Per la passeggiata, src/walk/route.ts adatta il tracciato del lungofiume
+e di Corso Telesio allo spazio fra gli edifici, agli alberi e alle pendenze.
+Le botteghe, le insegne e gli arredi della passeggiata sono di fantasia.
 https://www.openstreetmap.org/copyright
 
 ovest.json e ovest.webp

@@ -4,17 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#172731" />
-    <meta name="description" content="Pilota un drone sopra Cosenza, dalla confluenza del Crati e del Busento al Castello normanno-svevo." />
+    <meta name="description" content="Esplora Cosenza in volo e a piedi. Percorri Corso Telesio dalla confluenza al Duomo e al Teatro Rendano." />
     <link rel="icon" href="./drone.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Cosenza3d</title>
-    <script type="module" crossorigin src="./assets/index-BpYNzBwb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CKfYcFVg.css">
+    <script type="module" crossorigin src="./assets/index-Ci5rXhIt.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-C0VsaxFJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CDIBHRHs.css">
   </head>
   <body>
     <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="i-drone" viewBox="0 0 40 40"><path d="M8 16a7.3 7.3 0 1 1 8-8M24 8a7.3 7.3 0 1 1 8 8M32 24a7.3 7.3 0 1 1-8 8M16 32a7.3 7.3 0 1 1-8-8M9 9l8 8m6 6 8 8M9 31l8-8m6-6 8-8" stroke-width="2.7"/><rect x="14" y="14" width="12" height="12" rx="4" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="3.7" r="2"/><path d="m6 13 1-4 5-2 3 5 4 1m-7-6-2 8-5 6m5-7 5 3 1 5" stroke-width="2.1"/></symbol>
       <symbol id="i-goto" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></symbol>
       <symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M19 9h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.6" y="4" width="4.3" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14.1" y="4" width="4.3" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
@@ -31,7 +33,7 @@
       <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
     </svg>
-    <canvas id="view" aria-label="Vista del drone sopra Cosenza"></canvas>
+    <canvas id="view" aria-label="Vista di Cosenza in prima persona"></canvas>
     <div id="hud" hidden>
       <header>
         <div class="brand">
@@ -56,11 +58,12 @@
         <span class="location"><svg><use href="#i-pin"/></svg><span id="location"></span></span>
       </button>
       <div id="meters" class="glass">
-        <div><svg><use href="#i-height"/></svg><span><small>Quota</small><strong id="height">0</strong><em> m</em></span></div>
+        <div><svg id="meter-icon"><use href="#i-height"/></svg><span><small id="meter-title">Quota</small><strong id="height">0</strong><em> m</em></span></div>
         <div><svg><use href="#i-speed"/></svg><span><small>Velocità</small><strong id="speed">0</strong><em> km/h</em></span></div>
       </div>
       <div class="flight-actions">
         <button id="home" class="glass icon" title="Torna alla partenza (R)" aria-label="Torna alla partenza"><svg><use href="#i-home"/></svg></button>
+        <button id="walk" class="glass" title="Passa a piedi (T)" aria-label="Passa a piedi"><svg><use href="#i-walk"/></svg><span>A piedi</span></button>
         <button id="guide" class="primary"><svg><use href="#i-play"/></svg><span>Volo guidato</span></button>
       </div>
       <div class="stick" id="left-stick" aria-label="Leva di traslazione"><i class="knob"></i><span>Movimento</span></div>
@@ -81,7 +84,7 @@
         <g transform="rotate(-32,42,42)" stroke-width="3"><rect x="20" y="30" width="44" height="24" rx="4"/><path d="M58 40v4"/></g>
       </svg>
       <h2 id="turn-title">Ruota il telefono</h2>
-      <p id="turn-hint">Per volare sopra Cosenza, tieni il telefono in orizzontale.</p>
+      <p id="turn-hint">Per esplorare Cosenza, tieni il telefono in orizzontale.</p>
     </dialog>
     <noscript>Attiva JavaScript per esplorare Cosenza.</noscript>
   </body>

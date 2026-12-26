@@ -26,10 +26,23 @@ Superfici ricavate dai vettori e dalle pendenze TINITALY con scripts/ovest.py.
 Le fotografie di riferimento sono elencate in docs/places/via-stadi.md,
 docs/places/citta2000.md e docs/places/marulla.md nel repository.
 
+collegamento.json, collegamento.webp e collegamento.bin
+Dati fra i tile del centro storico, Corso Mazzini e Città 2000, tile
+X −3420…750 m, Z −3120…750 m. Edifici e contesto da EUBUCCO v0.2, Calabria
+ITF6; strade, corsi d'acqua e coperture del suolo da © OpenStreetMap
+contributors, estratto Overpass del 26 dicembre 2026 alle 21:49 UTC. Gli
+edifici già dettagliati o sostituiti dai modelli sono esclusi. Reti e alberi
+sono ritagliati per non ripetere i tile già coperti. Il contesto unisce i
+contesti esistenti con nuove sagome esterne al tile. collegamento.webp è una
+resa derivata da vettori e rilievo; collegamento.bin contiene quote assolute
+in decimetri, int16 little endian, 835×775 campioni a 5 m. Preparazione con
+scripts/collegamento.py, usando le sorgenti TINITALY e il parquet EUBUCCO
+presenti nella cache locale.
+
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
-terrain.bin, valley.bin e ovest.bin
+terrain.bin, valley.bin, ovest.bin e collegamento.bin
 Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023).
 TINITALY, a digital elevation model of Italy with a 10 meters cell size
 (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV).

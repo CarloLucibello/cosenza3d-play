@@ -17,7 +17,8 @@ chioma dal LiDAR, specie stimata. Lungo i fiumi circa 330 piante sono stimate
 dalle foto del 2023. Il suolo unisce copertura misurata e resa generata.
 Per la passeggiata, src/walk/route.ts adatta il tracciato del lungofiume
 e di Corso Telesio allo spazio fra gli edifici, agli alberi e alle pendenze.
-Le botteghe, le insegne e gli arredi della passeggiata sono di fantasia.
+Alcune botteghe e insegne di Corso Telesio sono ricostruite dalle foto.
+Gli arredi e le altre botteghe sono indicativi. Fonti in docs/places/corso-telesio.md.
 https://www.openstreetmap.org/copyright
 
 ovest.json e ovest.webp
@@ -108,3 +109,10 @@ https://polyhaven.com/a/grass_path_2
 branches.webp — Island Tree 03, Rico Cilliers e Rob Tuytel.
 Quattro gruppi di foglie composti a partire dalla texture con trasparenza.
 https://polyhaven.com/a/island_tree_03
+
+duomo-stone.webp — campione della calcarenite sulla facciata del Duomo di Cosenza.
+Fonte: Benjamin Smith, Cosenza - Duomo di Santa Maria Assunta - 09.jpg,
+8 marzo 2026, https://commons.wikimedia.org/wiki/File:Cosenza_-_Duomo_di_Santa_Maria_Assunta_-_09.jpg
+CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Ritaglio e rettifica prospettica di un campo di facciata di circa 1,6 × 1,55 m;
+ricampionato a 256 × 248 px e sfumato sui bordi. Usato soltanto sul timpano.

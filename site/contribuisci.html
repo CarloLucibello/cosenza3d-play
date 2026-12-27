@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172731">
+  <meta name="description" content="Scopri quali luoghi di Cosenza hanno bisogno di fotografie per la ricostruzione 3D.">
+  <link rel="icon" href="./drone.svg">
+  <title>Contribuisci — Cosenza3d</title>
+  <script type="module" crossorigin src="./assets/contribuisci-Q5O8vs_l.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/links-CKLaAFsK.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-CA4DLPwT.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="shell site-nav">
+      <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="page">Contribuisci</a><a href="./segnala.html">Segnala</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell section atlas-page">
+    <header class="page-heading">
+      <div><h1>Mappa fotografica</h1><p>Scegli un settore per consultare le foto e scoprire che cosa manca nella ricostruzione.</p></div>
+      <a class="button secondary" href="./segnala.html?tipo=foto">Proponi un riferimento <span aria-hidden="true">↗</span></a>
+    </header>
+    <div id="atlas-loading" role="status">Caricamento dei riferimenti…</div>
+    <section id="atlas-app" hidden aria-label="Atlante fotografico di Cosenza">
+      <div class="atlas-stats" id="atlas-stats" aria-label="Copertura del catalogo"></div>
+      <div class="atlas-layout">
+        <div class="atlas-left">
+          <div class="atlas-toolbar">
+            <label class="sector-picker">Settore<select id="sector-select"><option value="">Tutta la città</option></select></label>
+            <label class="check"><input id="missing-only" type="checkbox"> Dove servono foto</label>
+          </div>
+          <div id="map-legend" class="map-legend"></div>
+          <div class="map-frame" id="map-frame">
+            <svg id="map-drawing" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g id="water-layer"></g><g id="building-layer"></g><g id="road-layer"></g><g id="block-layer"></g>
+            </svg>
+            <div id="map-sectors" aria-label="Seleziona un settore"></div>
+            <div id="map-pins" aria-label="Seleziona un luogo" hidden></div>
+            <div class="map-north" aria-hidden="true">N<br>▲</div>
+            <div class="map-scale" id="map-scale" aria-hidden="true"></div>
+          </div>
+          <p class="map-note" id="map-description">I numeri indicano le foto frontali e di scorcio dei soggetti localizzati in ciascun settore. Tocca un riquadro per ingrandire la zona.</p>
+          <p class="map-credit">↑ Nord · Edifici EUBUCCO v0.2 · Strade e fiumi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="./data/README.txt">Fonti e licenze</a></p>
+        </div>
+        <section class="atlas-panel" id="atlas-panel" aria-label="Riferimenti della zona" aria-live="polite"></section>
+      </div>
+      <details class="unlocated" id="unlocated"><summary>I riferimenti ancora da localizzare <span id="unlocated-count"></span></summary><div id="unlocated-places"></div></details>
+    </section>
+    <noscript><p>Per consultare la mappa, attiva JavaScript.</p></noscript>
+    <section class="guide-section" id="come-fotografare">
+      <h2>Come fotografare la città</h2>
+      <div class="guide-grid">
+        <article><h3>Una frontale e uno scorcio</h3><p>Fotografa tutta la facciata, dal marciapiede opposto, poi riprendi l’angolo e i lati. Includi balconi, ingressi, tetto e numeri di piani.</p></article>
+        <article><h3>Dettagli e misure</h3><p>Scatta senza zoom, con una buona luce uniforme. Per un portone, una finestra o un arredo, indica se possibile una misura reale.</p></article>
+        <article><h3>Luogo, data e autore</h3><p>Conserva gli originali e annota da dove hai fotografato e quando. Evita volti, targhe e interni privati. Ti chiederemo il permesso prima di usare le foto nel gioco.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./data/README.txt">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
+</body>
+</html>

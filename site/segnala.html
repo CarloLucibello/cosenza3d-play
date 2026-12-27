@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172731">
+  <meta name="description" content="Suggerisci una correzione o contribuisci con un riferimento al progetto Cosenza3d.">
+  <link rel="icon" href="./drone.svg">
+  <title>Segnala — Cosenza3d</title>
+  <script type="module" crossorigin src="./assets/segnala-i0WdNP4f.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/links-CKLaAFsK.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-CA4DLPwT.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="shell site-nav">
+      <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a><a href="./segnala.html" aria-current="page">Segnala</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell section report-page">
+    <header class="page-heading"><div><h1 id="report-heading">Segnala un errore</h1><p id="report-intro">Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
+    <div class="report-layout">
+      <form class="report-form" id="report-form">
+        <div class="draft-notice">La raccolta online e l’invio di allegati sono in preparazione. Puoi già copiare o scaricare una scheda da condividere con chi lavora al progetto.</div>
+        <label for="report-kind">Che cosa vuoi segnalare?</label>
+        <select id="report-kind" name="tipo">
+          <option value="ricostruzione">Correzione della ricostruzione</option>
+          <option value="tecnico">Problema tecnico</option>
+          <option value="suggerimento">Suggerimento</option>
+          <option value="foto">Riferimento fotografico</option>
+        </select>
+        <label for="report-place">Luogo <span class="muted">(facoltativo)</span></label>
+        <input id="report-place" name="luogo" type="text" maxlength="160" placeholder="Es. Corso Mazzini, angolo con via Piave">
+        <label for="report-description">Descrizione</label>
+        <textarea id="report-description" name="descrizione" rows="4" required maxlength="4000" placeholder="Descrivi cosa andrebbe corretto, oppure indica cosa puoi documentare."></textarea>
+        <label for="report-source">Link a un riferimento <span class="muted">(facoltativo)</span></label>
+        <input id="report-source" name="fonte" type="url" maxlength="1000" placeholder="https://…">
+        <div class="actions">
+          <button type="submit" class="button primary" disabled>Scarica segnalazione <span aria-hidden="true">↓</span></button>
+          <button type="button" class="button secondary" id="copy-report" disabled>Copia testo</button>
+        </div>
+        <noscript><p>Attiva JavaScript per preparare la scheda sul tuo dispositivo.</p></noscript>
+        <p id="report-status" role="status"></p>
+      </form>
+      <aside class="report-aside">
+        <section id="report-view" hidden>
+          <h2>Vista allegata</h2>
+          <p id="view-description"></p>
+          <a class="text-link" id="view-link" href="./gioca.html">Vedi nel gioco <span aria-hidden="true">↗</span></a>
+          <button id="remove-view" class="text-link" type="button">Rimuovi la vista</button>
+        </section>
+        <section>
+          <h2>Indica il punto esatto</h2>
+          <p>Nel gioco, apri <strong>Pausa → Segnala qui</strong> per allegare la posizione e la direzione dello sguardo.</p>
+          <p>Puoi anche scegliere un soggetto nella mappa fotografica e partire dalle indicazioni per il sopralluogo.</p>
+          <a href="./contribuisci.html" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./data/README.txt">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172731" />
+    <meta name="description" content="Esplora Cosenza in volo e a piedi. Percorri Corso Telesio dalla confluenza al Duomo e al Teatro Rendano." />
+    <link rel="icon" href="./drone.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Cosenza3d</title>
+    <script type="module" crossorigin src="./assets/gioca-DKMPyV_N.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/links-CKLaAFsK.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-DdbKxTrt.js">
+    <link rel="stylesheet" crossorigin href="./assets/gioca-C-A5XVLv.css">
+  </head>
+  <body>
+    <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-drone" viewBox="0 0 40 40"><path d="M8 16a7.3 7.3 0 1 1 8-8M24 8a7.3 7.3 0 1 1 8 8M32 24a7.3 7.3 0 1 1-8 8M16 32a7.3 7.3 0 1 1-8-8M9 9l8 8m6 6 8 8M9 31l8-8m6-6 8-8" stroke-width="2.7"/><rect x="14" y="14" width="12" height="12" rx="4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="3.7" r="2"/><path d="m6 13 1-4 5-2 3 5 4 1m-7-6-2 8-5 6m5-7 5 3 1 5" stroke-width="2.1"/></symbol>
+      <symbol id="i-goto" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M19 9h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.6" y="4" width="4.3" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14.1" y="4" width="4.3" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.9C6 3.5 7.5 3 8.5 3.7l11.3 7.1c1 .7 1 1.8 0 2.5L8.5 20.4C7.2 21.1 6 20.3 6 19Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="currentColor" stroke="none" rx="3"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+      <symbol id="i-small" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M3 15h5v5m8 0v-5h5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+      <symbol id="i-speed" viewBox="0 0 24 24"><path d="M3.3 18a10 10 0 1 1 17.4 0H3.3ZM12 14l5-6"/><circle cx="12" cy="14" r="1"/></symbol>
+      <symbol id="i-height" viewBox="0 0 24 24"><path d="M12 17V3M7 8l5-5 5 5M3 21h18M5 17h1m12 0h1"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="m9 15-6 6m0-6v6h6M15 9l6-6m0 6V3h-6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    </svg>
+    <canvas id="view" aria-label="Vista di Cosenza in prima persona"></canvas>
+    <div id="hud" hidden>
+      <header>
+        <div class="brand">
+          <svg><use href="#i-drone"/></svg>
+          <div><h1>Cosenza<span>3d</span></h1><div id="mode">Volo libero</div></div>
+        </div>
+        <div id="bearing" aria-label="Bussola"><canvas width="720" height="104" id="compass"></canvas><output id="heading"></output></div>
+        <div class="actions">
+          <button id="pins" class="glass icon" aria-label="Etichette dei luoghi" aria-pressed="true" title="Etichette dei luoghi (L)"><svg><use href="#i-pin"/></svg></button>
+          <button id="full" class="glass icon" title="Schermo intero (F)" aria-label="Schermo intero"><svg><use href="#i-full"/></svg></button>
+          <button id="help" class="glass" title="Comandi (?)" aria-label="Comandi"><svg><use href="#i-keys"/></svg><span>Comandi</span></button>
+          <button id="pause" class="glass icon" aria-label="Pausa" title="Pausa (P)"><svg><use href="#i-pause"/></svg></button>
+        </div>
+      </header>
+      <div id="marks"></div>
+      <div id="reticle" aria-hidden="true"><i></i></div>
+      <div role="status" id="notice"></div>
+      <div id="route" class="glass" hidden><div><span id="leg"></span><span id="timer"></span></div><progress id="progress" value="0" max="90"></progress></div>
+      <button id="mini" aria-label="Apri mappa e punti di partenza" title="Mappa e punti di partenza (M)">
+        <canvas id="map" width="500" height="340"></canvas>
+        <span class="north">N</span><svg><use href="#i-expand"/></svg>
+        <span class="location"><svg><use href="#i-pin"/></svg><span id="location"></span></span>
+      </button>
+      <div id="meters" class="glass">
+        <div><svg id="meter-icon"><use href="#i-height"/></svg><span><small id="meter-title">Quota</small><strong id="height">0</strong><em> m</em></span></div>
+        <div><svg><use href="#i-speed"/></svg><span><small>Velocità</small><strong id="speed">0</strong><em> km/h</em></span></div>
+      </div>
+      <div class="flight-actions">
+        <button id="home" class="glass icon" title="Torna alla partenza (R)" aria-label="Torna alla partenza"><svg><use href="#i-home"/></svg></button>
+        <button id="walk" class="glass" title="Passa a piedi (T)" aria-label="Passa a piedi"><svg><use href="#i-walk"/></svg><span>A piedi</span></button>
+        <button id="guide" class="primary"><svg><use href="#i-play"/></svg><span>Volo guidato</span></button>
+      </div>
+      <div class="stick" id="left-stick" aria-label="Leva di traslazione"><i class="knob"></i><span>Movimento</span></div>
+      <div class="stick" id="right-stick" aria-label="Leva di quota e rotazione"><i class="knob"></i><span>Quota e rotazione</span></div>
+      <button id="info" title="Fonti e crediti" aria-label="Fonti e crediti"><svg><use href="#i-info"/></svg><span>© OpenStreetMap · EUBUCCO · MASE · INGV</span></button>
+    </div>
+    <dialog id="panel" aria-labelledby="title">
+      <div class="dialog-body">
+        <div class="dialog-title"><h2 id="title"></h2><button class="icon" id="close" aria-label="Chiudi"><svg><use href="#i-x"/></svg></button></div>
+        <div id="content"></div>
+        <button id="resume" class="primary"><svg><use href="#i-play"/></svg>Riprendi il volo</button>
+      </div>
+    </dialog>
+    <div id="loading">
+      <svg aria-hidden="true"><use href="#i-drone"/></svg>
+      <strong>Cosenza3d</strong>
+      <span id="loading-phase" role="status">Caricamento dei dati…</span>
+      <div id="loading-meter">
+        <progress id="loading-progress" aria-label="Caricamento di Cosenza3d" value="0" max="100"></progress>
+        <span id="loading-percent" aria-hidden="true">0%</span>
+      </div>
+    </div>
+    <dialog id="rotate" aria-labelledby="turn-title" aria-describedby="turn-hint">
+      <svg viewBox="0 0 84 84" aria-hidden="true">
+        <path d="M12 40a31 31 0 0 1 54-19l5 6m-15-1 16 2-1-16M72 44A31 31 0 0 1 18 63l-5-6m15 1-16-2 1 16" stroke-width="3"/>
+        <g transform="rotate(-32,42,42)" stroke-width="3"><rect x="20" y="30" width="44" height="24" rx="4"/><path d="M58 40v4"/></g>
+      </svg>
+      <h2 id="turn-title">Ruota il telefono</h2>
+      <p id="turn-hint">Per esplorare Cosenza, tieni il telefono in orizzontale.</p>
+      <a href="./index.html?sito">Torna al sito</a>
+    </dialog>
+    <noscript>Attiva JavaScript per esplorare Cosenza.</noscript>
+  </body>
+</html>

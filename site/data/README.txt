@@ -55,6 +55,12 @@ Preparazione con scripts/marciapiedi.py, vedi docs/marciapiedi.md.
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
+atlante-web.json (generato alla build del sito)
+Sagome degli edifici e tracciati di strade e fiumi dagli stessi dati
+EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,
+riferimenti, fonti e licenze delle fotografie dal catalogo in
+docs/riferimenti/. Le immagini originali si consultano presso le fonti.
+
 terrain.bin, valley.bin, ovest.bin, collegamento.bin, altezze e tetti degli edifici
 Ministero dell'Ambiente e della Sicurezza Energetica, Piano Straordinario
 di Telerilevamento Ambientale, prodotti LiDAR a 1 m della Calabria, voli

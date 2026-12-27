@@ -1,6 +1,8 @@
 {
   "name": "Cosenza3d",
-  "start_url": "./",
+  "id": "/cosenza3d-play/",
+  "start_url": "./gioca.html",
+  "scope": "./",
   "display": "fullscreen",
   "background_color": "#152632",
   "theme_color": "#172731",

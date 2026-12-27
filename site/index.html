@@ -8,9 +8,9 @@
     <link rel="icon" href="./drone.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Cosenza3d</title>
-    <script type="module" crossorigin src="./assets/index-DDeKSNNW.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-QaDYxMU7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DDs987Rs.css">
+    <script type="module" crossorigin src="./assets/index-CvCfNB6J.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-gHTryyWv.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DolVZJ7i.css">
   </head>
   <body>
     <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -77,7 +77,15 @@
         <button id="resume" class="primary"><svg><use href="#i-play"/></svg>Riprendi il volo</button>
       </div>
     </dialog>
-    <div id="loading" role="status"><svg><use href="#i-drone"/></svg><strong>Cosenza3d</strong><span>Preparazione del volo…</span></div>
+    <div id="loading">
+      <svg aria-hidden="true"><use href="#i-drone"/></svg>
+      <strong>Cosenza3d</strong>
+      <span id="loading-phase" role="status">Caricamento dei dati…</span>
+      <div id="loading-meter">
+        <progress id="loading-progress" aria-label="Caricamento di Cosenza3d" value="0" max="100"></progress>
+        <span id="loading-percent" aria-hidden="true">0%</span>
+      </div>
+    </div>
     <dialog id="rotate" aria-labelledby="turn-title" aria-describedby="turn-hint">
       <svg viewBox="0 0 84 84" aria-hidden="true">
         <path d="M12 40a31 31 0 0 1 54-19l5 6m-15-1 16 2-1-16M72 44A31 31 0 0 1 18 63l-5-6m15 1-16-2 1 16" stroke-width="3"/>

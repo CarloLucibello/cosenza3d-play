@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#172731">
   <link rel="icon" href="./drone.svg">
   <title>Account — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/account-zKcXhBmy.js"></script>
+  <script type="module" crossorigin src="./assets/account-BmVJp6KP.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-DELuISuE.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-DJ7w5g0N.js">
   <link rel="modulepreload" crossorigin href="./assets/bozza-BNEUPBsv.js">
   <link rel="modulepreload" crossorigin href="./assets/links-CnZpO75O.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-CtUMY5gT.css">
+  <link rel="stylesheet" crossorigin href="./assets/raccolta-BtszhA_m.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -48,6 +48,22 @@
         <button class="button primary" type="submit">Accedi</button>
       </form>
     </div>
+    <form class="report-form review-form" id="review-form" hidden>
+      <label for="review-id">ID della foto</label>
+      <p class="photo-note muted" id="review-help">Copia l’ID della riga in <code>foto</code> da Supabase Studio.</p>
+      <input id="review-id" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="review-help" required>
+      <label for="review-version">Versione</label>
+      <select id="review-version">
+        <option value="revisione">Copia JPEG per la revisione</option>
+        <option value="originale">Originale con eventuali metadati</option>
+      </select>
+      <div class="actions">
+        <button class="button primary" type="submit">Carica foto</button>
+        <a class="button secondary" id="review-download" download hidden>Scarica file</a>
+      </div>
+      <p id="review-status" class="site-status" role="status"></p>
+      <figure class="photo-figure" id="review-preview" hidden><img alt="Copia JPEG per la revisione"></figure>
+    </form>
     <div class="report-layout" id="account-content" hidden>
       <section id="account-history" class="report-form account-history" aria-labelledby="history-heading" hidden>
         <h2 id="history-heading">Storico</h2>

@@ -7,23 +7,29 @@
   <meta name="description" content="Suggerisci una correzione o contribuisci con un riferimento al progetto Cosenza3d.">
   <link rel="icon" href="./drone.svg">
   <title>Segnala — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/segnala-Cwd2RBUH.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/links-zPr-72AA.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-DrAFaOuX.css">
+  <script type="module" crossorigin src="./assets/segnala-DHZ3st2R.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-DELuISuE.js">
+  <link rel="modulepreload" crossorigin href="./assets/links-CnZpO75O.js">
+  <link rel="modulepreload" crossorigin href="./assets/gps-Dr8lU41m.js">
+  <link rel="modulepreload" crossorigin href="./assets/bozza-BNEUPBsv.js">
+  <link rel="stylesheet" crossorigin href="./assets/raccolta-CtUMY5gT.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
   <header class="site-header">
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="true">Contribuisci</a></nav>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="true">Contribuisci</a><a id="report-account" href="./account.html" hidden>Accedi</a></nav>
     </div>
   </header>
   <main id="main" class="shell section report-page">
     <header class="page-heading"><div><h1 id="report-heading">Segnala un errore o un’idea</h1><p id="report-intro">Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
     <div class="report-layout">
       <form class="report-form" id="report-form">
-        <div class="draft-notice">La raccolta online è in preparazione. Puoi già preparare e scaricare sul tuo dispositivo una scheda, anche con una foto, da condividere con chi lavora al progetto.</div>
+        <div class="draft-notice" id="report-offline">La raccolta online è in preparazione. Puoi già preparare e scaricare sul tuo dispositivo una scheda, anche con una foto, da condividere con chi lavora al progetto.</div>
+        <p id="report-online" class="photo-note" hidden>Puoi inviare una segnalazione testuale come ospite. Per inviare una foto serve un account. La scheda resta su questo dispositivo durante l’accesso.</p>
+        <fieldset id="report-fields" class="report-fields" aria-label="Dati della segnalazione" disabled>
         <label for="report-kind">Che cosa vuoi segnalare?</label>
         <select id="report-kind" name="tipo">
           <option value="ricostruzione">Correzione della ricostruzione</option>
@@ -71,6 +77,7 @@
                 <p class="photo-note">La scheda include anche l’originale, che può contenere coordinate GPS e altri metadati. Inviando il contributo autorizzi Cosenza3d a conservarlo privatamente e a utilizzare la foto per la revisione e la creazione di texture del gioco.</p>
                 <label for="photo-credit"><span class="photo-label">Nome o pseudonimo per i crediti <span class="muted">(facoltativo)</span></span></label>
                 <input id="photo-credit" type="text" maxlength="120" placeholder="Come vuoi essere accreditato">
+                <p id="profile-credit" class="photo-note muted" hidden></p>
               </div>
             </fieldset>
           </div>
@@ -79,13 +86,24 @@
         <textarea id="report-description" name="descrizione" rows="4" required maxlength="4000" placeholder="Descrivi cosa andrebbe corretto, oppure indica cosa puoi documentare."></textarea>
         <label for="report-source">Link a un riferimento <span class="muted">(facoltativo)</span></label>
         <input id="report-source" name="fonte" type="url" maxlength="1000" placeholder="https://…">
+        <p id="report-data-link" class="photo-note muted" hidden><a href="#report-data">Come usiamo i dati inviati</a></p>
         <div class="actions">
+          <button type="submit" class="button primary" id="send-report" hidden disabled>Invia segnalazione</button>
           <button type="submit" class="button primary" id="download-report" disabled><span id="download-report-label">Scarica segnalazione</span> <span aria-hidden="true">↓</span></button>
           <button type="button" class="button secondary" id="copy-report" disabled>Copia testo</button>
         </div>
+        </fieldset>
         <noscript><p>Attiva JavaScript per preparare la scheda sul tuo dispositivo.</p></noscript>
-        <p id="report-status" role="status"></p>
+        <p id="report-status" class="site-status" role="status"></p>
       </form>
+      <section id="report-confirmation" class="report-form" tabindex="-1" aria-labelledby="receipt-heading" hidden>
+        <h2 id="receipt-heading">Contributo ricevuto</h2>
+        <p>Codice di conferma <strong id="report-code"></strong></p>
+        <div class="actions">
+          <a class="button primary" href="./segnala.html">Nuova segnalazione</a>
+          <a class="text-link" id="receipt-account" href="./account.html" hidden>I miei contributi</a>
+        </div>
+      </section>
       <aside class="report-aside">
         <section id="report-view" hidden>
           <h2>Vista allegata</h2>
@@ -98,6 +116,11 @@
           <p>Nel gioco, apri <strong>Pausa → Segnala qui</strong> per allegare la posizione e la direzione dello sguardo.</p>
           <p>Puoi anche scegliere un soggetto nella mappa fotografica e partire dalle indicazioni per il sopralluogo.</p>
           <a href="./contribuisci.html#mappa" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="report-data" hidden>
+          <h2>Come usiamo i dati inviati</h2>
+          <p>Le schede ricevute sono riservate a chi si occupa della revisione. Per gli ospiti, il servizio conserva per un giorno un’impronta della rete di provenienza per limitare gli abusi.</p>
+          <p>L’email rimane nell’account e le coordinate inserite restano nella scheda riservata. Gli originali e i loro metadati sono conservati nell’archivio privato. Per i crediti puoi scegliere un nome o pseudonimo e un link social facoltativo.</p>
         </section>
       </aside>
     </div>

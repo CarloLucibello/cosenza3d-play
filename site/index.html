@@ -13,7 +13,10 @@
     const installed = navigator.standalone || matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches
     if (game || (installed && !query.has('sito'))) location.replace('./gioca.html' + location.search + location.hash)
   </script>
-  <link rel="stylesheet" crossorigin href="./assets/style-DrAFaOuX.css">
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/raccolta-DELuISuE.js"></script>
+  <script type="module" crossorigin src="./assets/link-account-VTBfHTFE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/raccolta-CtUMY5gT.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -21,7 +24,7 @@
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
       <nav aria-label="Navigazione del sito">
-        <a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a>
+        <a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a><a data-account-link href="./account.html" hidden>Accedi</a>
       </nav>
     </div>
   </header>

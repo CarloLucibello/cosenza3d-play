@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172731">
+  <link rel="icon" href="./drone.svg">
+  <title>Account — Cosenza3d</title>
+  <script type="module" crossorigin src="./assets/account-zKcXhBmy.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-DELuISuE.js">
+  <link rel="modulepreload" crossorigin href="./assets/bozza-BNEUPBsv.js">
+  <link rel="modulepreload" crossorigin href="./assets/links-CnZpO75O.js">
+  <link rel="stylesheet" crossorigin href="./assets/raccolta-CtUMY5gT.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="shell site-nav">
+      <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell section report-page">
+    <header class="page-heading">
+      <div><h1 id="account-heading">Accedi</h1></div>
+      <button id="sign-out" class="button secondary" type="button" hidden>Esci</button>
+    </header>
+    <p id="account-unavailable" class="draft-notice" hidden>La raccolta online è in preparazione. Puoi preparare e scaricare una scheda da <a href="./contribuisci.html">Contribuisci</a>.</p>
+    <noscript><p>Attiva JavaScript per accedere.</p></noscript>
+    <p id="account-status" class="site-status" role="status"></p>
+    <a id="resume-draft" class="button secondary resume-draft" href="./segnala.html?riprendi" hidden>Torna alla scheda</a>
+    <div class="account-login" id="account-login" hidden>
+      <div id="account-providers" class="actions" hidden>
+        <button id="login-google" class="button secondary" type="button" hidden>Continua con Google</button>
+        <button id="login-facebook" class="button secondary" type="button" hidden>Continua con Facebook</button>
+      </div>
+      <form class="report-form" id="email-form">
+        <h2>Accedi con email</h2>
+        <p class="photo-note muted">Riceverai un codice monouso. L’indirizzo rimane privato e serve per accedere all’account.</p>
+        <label for="login-email">Indirizzo email</label>
+        <input id="login-email" type="email" autocomplete="email" required>
+        <button class="button primary" id="request-otp" type="submit">Invia codice</button>
+      </form>
+      <form class="report-form" id="otp-form" hidden>
+        <label for="login-otp">Codice ricevuto via email</label>
+        <input id="login-otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <button class="button primary" type="submit">Accedi</button>
+      </form>
+    </div>
+    <div class="report-layout" id="account-content" hidden>
+      <section id="account-history" class="report-form account-history" aria-labelledby="history-heading" hidden>
+        <h2 id="history-heading">Storico</h2>
+        <dl id="photo-counts" hidden>
+          <div><dt>Foto approvate</dt><dd id="approved-photos"></dd></div>
+          <div><dt>Foto usate nel gioco</dt><dd id="used-photos"></dd></div>
+        </dl>
+        <p id="history-status" class="site-status" role="status"></p>
+        <ul id="contribution-list" class="contribution-list"></ul>
+        <button id="more-contributions" class="button secondary" type="button" hidden>Carica altri contributi</button>
+      </section>
+      <form id="profile-form" class="report-form">
+        <h2 id="profile-heading">Profilo per i crediti</h2>
+        <label for="profile-name">Nome o pseudonimo</label>
+        <input id="profile-name" type="text" maxlength="120" required>
+        <label for="profile-link">Link social <span class="muted">(facoltativo)</span></label>
+        <input id="profile-link" type="url" maxlength="1000" placeholder="https://…">
+        <button class="button primary" type="submit">Salva profilo</button>
+        <p id="profile-status" class="site-status" role="status"></p>
+      </form>
+    </div>
+    <button id="retry-account" class="button secondary" type="button" hidden>Riprova</button>
+  </main>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./data/README.txt">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
+</body>
+</html>

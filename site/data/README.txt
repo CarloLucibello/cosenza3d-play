@@ -1,4 +1,4 @@
-Cosenza3d · Centro storico, Corso Mazzini, Città 2000 e via degli Stadi · 26 dicembre 2026
+Cosenza3d · Centro storico, Corso Mazzini, Città 2000, via degli Stadi, Torre Alta e Vaglio Lise · 27 dicembre 2026
 
 Coordinate locali in metri, EPSG:32633. X = E − 608550, Z = 4349660 − N.
 I file seguenti sono disponibili direttamente accanto a questo avviso.
@@ -42,7 +42,16 @@ collegamento.bin contiene quote assolute in decimetri, int16 little endian,
 835×775 campioni a 5 m. Preparazione con scripts/collegamento.py, usando le
 tavole LiDAR e il parquet EUBUCCO presenti nella cache locale.
 
-telefono/city.webp, corso.webp, collegamento.webp, ovest.webp e valley.webp
+nord.json, nord.webp e nord.bin
+Zona nord, tile X −2300…750 m, Z −4660…−2560 m, con edifici e reti a nord di
+Z −3120. EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap contributors, estratto
+Overpass del 27 dicembre 2026. Case, altezze, tetti e alberi dal LiDAR del
+2009; gli edifici costruiti o demoliti dopo sono corretti sulle ortofoto del
+2025. nord.webp è una resa derivata da vettori e rilievo; nord.bin contiene
+quote assolute in decimetri, int16 little endian, 611×421 campioni a 5 m.
+Preparazione con scripts/nord.py, dopo scripts/collegamento.py.
+
+telefono/city.webp, corso.webp, collegamento.webp, ovest.webp, nord.webp e valley.webp
 Le stesse immagini a metà del lato, caricate sui telefoni, con le stesse fonti
 e licenze. Preparazione con scripts/ortofoto-telefono.py, da ripetere quando
 cambiano gli originali.
@@ -62,7 +71,7 @@ EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,
 riferimenti, fonti e licenze delle fotografie dal catalogo in
 docs/riferimenti/. Le immagini originali si consultano presso le fonti.
 
-terrain.bin, valley.bin, ovest.bin, collegamento.bin, altezze e tetti degli edifici
+terrain.bin, valley.bin, ovest.bin, collegamento.bin, nord.bin, altezze e tetti degli edifici
 Ministero dell'Ambiente e della Sicurezza Energetica, Piano Straordinario
 di Telerilevamento Ambientale, prodotti LiDAR a 1 m della Calabria, voli
 del 2009, 2011 e 2014. https://sim.mase.gov.it/pst

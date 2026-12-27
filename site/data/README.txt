@@ -1,4 +1,4 @@
-Cosenza3d · Centro storico, Corso Mazzini, Città 2000, via degli Stadi, Torre Alta e Vaglio Lise · 27 dicembre 2026
+Cosenza3d · Centro storico, Corso Mazzini, Città 2000, via degli Stadi, Torre Alta, Vaglio Lise e Casali · 27 dicembre 2026
 
 Coordinate locali in metri, EPSG:32633. X = E − 608550, Z = 4349660 − N.
 I file seguenti sono disponibili direttamente accanto a questo avviso.
@@ -51,7 +51,17 @@ Overpass del 27 dicembre 2026. Case, altezze, tetti e alberi dal LiDAR del
 quote assolute in decimetri, int16 little endian, 611×421 campioni a 5 m.
 Preparazione con scripts/nord.py, dopo scripts/collegamento.py.
 
-telefono/city.webp, corso.webp, collegamento.webp, ovest.webp, nord.webp e valley.webp
+est.json, est.webp ed est.bin
+Zona est, Casali e cimitero, tile X 420…1680 m, Z −1380…720 m, con edifici e
+reti a est di X 750. EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap
+contributors, estratto Overpass del 27 dicembre 2026. Case, altezze, tetti,
+alberi e quote dei ponti dal LiDAR, voli del 2009, 2011 e 2014; correzioni
+sulle ortofoto del 2025. est.webp è una resa derivata da vettori e rilievo;
+est.bin contiene quote assolute in decimetri, int16 little endian, 253×421
+campioni a 5 m. Preparazione con scripts/est.py, dopo scripts/collegamento.py.
+
+telefono/city.webp, corso.webp, collegamento.webp, ovest.webp, nord.webp, est.webp
+e valley.webp
 Le stesse immagini a metà del lato, caricate sui telefoni, con le stesse fonti
 e licenze. Preparazione con scripts/ortofoto-telefono.py, da ripetere quando
 cambiano gli originali.
@@ -71,7 +81,7 @@ EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,
 riferimenti, fonti e licenze delle fotografie dal catalogo in
 docs/riferimenti/. Le immagini originali si consultano presso le fonti.
 
-terrain.bin, valley.bin, ovest.bin, collegamento.bin, nord.bin, altezze e tetti degli edifici
+terrain.bin, valley.bin, ovest.bin, collegamento.bin, nord.bin, est.bin, altezze e tetti degli edifici
 Ministero dell'Ambiente e della Sicurezza Energetica, Piano Straordinario
 di Telerilevamento Ambientale, prodotti LiDAR a 1 m della Calabria, voli
 del 2009, 2011 e 2014. https://sim.mase.gov.it/pst

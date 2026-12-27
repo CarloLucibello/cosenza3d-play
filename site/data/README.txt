@@ -15,6 +15,21 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Colori di alcuni muri letti dalle foto di Pianopera, Sailko e Benjamin Smith
 su Wikimedia Commons, CC BY-SA 4.0. Elenco in scripts/colori_muri.json.
 
+Schede degli edifici in buildings.json, collegamento.json, ovest.json,
+nord.json ed est.json
+© ISTAT, 15° Censimento generale della popolazione e delle abitazioni,
+2011. Basi territoriali della Calabria e variabili censuarie per sezione
+E8–E20. Sezioni riproiettate e associate alle sagome. Distribuzioni
+rielaborate per dedurre le epoche e confrontare il numero di piani.
+https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Uso, anno e piani ove disponibili da EUBUCCO v0.2, Calabria ITF6,
+integrati con le altezze LiDAR. Colori delle coperture da ortofoto
+© AGEA 2024, CC BY 4.0, https://geoportale.agea.gov.it/
+Allineamento locale, esclusione dei bordi e filtro delle ombre.
+Epoca e aspetto di ogni singola casa sono ricostruzioni del progetto.
+Metodo e correzioni in docs/edifici.md e scripts/profili_correzioni.json.
+
 network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
 Strade riproiettate con larghezze stimate. Livello dei fiumi, briglie, muri

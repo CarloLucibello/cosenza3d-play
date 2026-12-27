@@ -103,6 +103,13 @@ docs/places/strade.md.
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
+citta/ (generata alla build del sito)
+La città divisa in blocchi: geometrie, collisioni, texture dipinte e mappa, ricavate dai
+file .json e .bin di questa cartella, con le stesse fonti e licenze. Il gioco legge i
+blocchi. I file di partenza restano pubblicati perché chi lo desidera possa riusarli.
+Preparazione con scripts/citta.mjs, vedi docs/blocchi.md. Le scritte usano i caratteri
+Gelasio, Arimo e Tinos, SIL Open Font License 1.1.
+
 atlante-web.json (generato alla build del sito)
 Sagome degli edifici e tracciati di strade e fiumi dagli stessi dati
 EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,

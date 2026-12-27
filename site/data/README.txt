@@ -6,13 +6,15 @@ I file seguenti sono disponibili direttamente accanto a questo avviso.
 buildings.json e context.json
 EUBUCCO v0.2, Calabria ITF6, filtro IT078045. Sagome riproiettate,
 semplificate per il contesto, con esclusioni per i due monumenti principali.
-Nel centro gli isolati sono suddivisi in case con confini e piani stimati.
+Nel centro e sul Corso case, altezze e tetti sono ricavati dal LiDAR.
 https://docs.eubucco.com/latest/license/
 
 network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
-Strade e fiumi riproiettati, larghezze stimate, superfici e vegetazione
-generate con il contributo delle sagome EUBUCCO e del rilievo TINITALY.
+Strade riproiettate con larghezze stimate. Livello dei fiumi, briglie, muri
+di sponda e quote dei ponti misurati sul LiDAR. Alberi: posizione, altezza e
+chioma dal LiDAR, specie stimata. Lungo i fiumi circa 330 piante sono stimate
+dalle foto del 2023. Il suolo unisce copertura misurata e resa generata.
 Per la passeggiata, src/walk/route.ts adatta il tracciato del lungofiume
 e di Corso Telesio allo spazio fra gli edifici, agli alberi e alle pendenze.
 Le botteghe, le insegne e gli arredi della passeggiata sono di fantasia.
@@ -20,9 +22,9 @@ https://www.openstreetmap.org/copyright
 
 ovest.json e ovest.webp
 EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap contributors, estratto
-Overpass del 26 dicembre 2026. Sagome riproiettate, altezze stimate,
-contesto semplificato, tracciati, attraversamenti e vegetazione generata.
-Superfici ricavate dai vettori e dalle pendenze TINITALY con scripts/ovest.py.
+Overpass del 26 dicembre 2026. Case, altezze, tetti e alberi dal LiDAR,
+contesto semplificato, tracciati e attraversamenti. Superfici ricavate dai
+vettori e dal rilievo con scripts/ovest.py.
 Le fotografie di riferimento sono elencate in docs/places/via-stadi.md,
 docs/places/citta2000.md e docs/places/marulla.md nel repository.
 
@@ -33,16 +35,24 @@ ITF6; strade, corsi d'acqua e coperture del suolo da © OpenStreetMap
 contributors, estratto Overpass del 26 dicembre 2026 alle 21:49 UTC. Gli
 edifici già dettagliati o sostituiti dai modelli sono esclusi. Reti e alberi
 sono ritagliati per non ripetere i tile già coperti. Il contesto unisce i
-contesti esistenti con nuove sagome esterne al tile. collegamento.webp è una
-resa derivata da vettori e rilievo; collegamento.bin contiene quote assolute
-in decimetri, int16 little endian, 835×775 campioni a 5 m. Preparazione con
-scripts/collegamento.py, usando le sorgenti TINITALY e il parquet EUBUCCO
-presenti nella cache locale.
+contesti esistenti con nuove sagome esterne al tile. Case, tetti e alberi dal
+LiDAR. collegamento.webp è una resa derivata da vettori e rilievo;
+collegamento.bin contiene quote assolute in decimetri, int16 little endian,
+835×775 campioni a 5 m. Preparazione con scripts/collegamento.py, usando le
+tavole LiDAR e il parquet EUBUCCO presenti nella cache locale.
 
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
-terrain.bin, valley.bin, ovest.bin e collegamento.bin
+terrain.bin, valley.bin, ovest.bin, collegamento.bin, altezze e tetti degli edifici
+Ministero dell'Ambiente e della Sicurezza Energetica, Piano Straordinario
+di Telerilevamento Ambientale, prodotti LiDAR a 1 m della Calabria, voli
+del 2009, 2011 e 2014. https://sim.mase.gov.it/pst
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Tavole unite, riproiettate e ricampionate. Falde dei tetti
+adattate alle quote rilevate.
+
+valley.bin, rilievi lontani
 Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023).
 TINITALY, a digital elevation model of Italy with a 10 meters cell size
 (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV).
@@ -51,7 +61,8 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Ritaglio e ricampionamento del rilievo originario. Quote assolute in
 decimetri, int16 little endian. Griglie 349×499 a 5 m e 401×401 a 30 m.
 A ovest, 577×361 campioni a 5 m, centro UTM 33N E 606570, N 4351880.
-Raccordi locali al piano della rotatoria, dello stadio e del Campo Scuola.
+A ovest il terreno è adattato alle gradinate dello stadio, al Campo Scuola e
+alle torri, dove il rilievo mostra uno scavo di cantiere.
 
 Materiali fotografici di Poly Haven
 Tutti gli originali sono CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/

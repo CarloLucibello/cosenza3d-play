@@ -7,20 +7,20 @@
   <meta name="description" content="Suggerisci una correzione o contribuisci con un riferimento al progetto Cosenza3d.">
   <link rel="icon" href="./drone.svg">
   <title>Segnala — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/segnala-YtuR7bVZ.js"></script>
+  <script type="module" crossorigin src="./assets/segnala-DtSlgFcW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/links-CKLaAFsK.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-DjtqgS-z.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BGPBglCS.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
   <header class="site-header">
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a><a href="./segnala.html" aria-current="page">Segnala</a></nav>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="true">Contribuisci</a></nav>
     </div>
   </header>
   <main id="main" class="shell section report-page">
-    <header class="page-heading"><div><h1 id="report-heading">Segnala un errore</h1><p id="report-intro">Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
+    <header class="page-heading"><div><h1 id="report-heading">Segnala un errore o un’idea</h1><p id="report-intro">Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
     <div class="report-layout">
       <form class="report-form" id="report-form">
         <div class="draft-notice">La raccolta online è in preparazione. Puoi già preparare e scaricare sul tuo dispositivo una scheda, anche con una foto, da condividere con chi lavora al progetto.</div>
@@ -56,7 +56,8 @@
               </div>
               <label for="photo-north" id="photo-north-label" hidden>Nord di riferimento<select id="photo-north" disabled><option value="">Non specificato</option><option value="T">Geografico (0° nord, 90° est)</option><option value="M">Magnetico</option></select></label>
               <div class="photo-gps">
-                <h3>GPS nella scheda <span class="muted">(facoltativo)</span></h3>
+                <label for="photo-gps"><span class="photo-label">Coordinate GPS dello scatto <span class="muted">(facoltative)</span></span></label>
+                <input id="photo-gps" type="text" maxlength="60" autocomplete="off" placeholder="Es. 39.2931, 16.2562">
                 <p id="photo-gps-status" class="photo-note" role="status"></p>
                 <div class="actions">
                   <button type="button" id="use-photo-gps" class="button secondary" hidden>Usa GPS della foto</button>
@@ -96,7 +97,7 @@
           <h2>Indica il punto esatto</h2>
           <p>Nel gioco, apri <strong>Pausa → Segnala qui</strong> per allegare la posizione e la direzione dello sguardo.</p>
           <p>Puoi anche scegliere un soggetto nella mappa fotografica e partire dalle indicazioni per il sopralluogo.</p>
-          <a href="./contribuisci.html" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
+          <a href="./contribuisci.html#mappa" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
         </section>
       </aside>
     </div>

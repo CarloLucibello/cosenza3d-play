@@ -1,1 +1,0 @@
-function e(s,r){return s===void 0||r===void 0||!Number.isFinite(s)||!Number.isFinite(r)||Math.abs(s)>90||Math.abs(r)>180?null:s||r?{latitude:s,longitude:r}:null}function n(s){const r=/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(s);return r&&e(Number(r[1]),Number(r[2]))}const a=s=>`${s.latitude.toFixed(6)}, ${s.longitude.toFixed(6)}`;export{e as c,a as g,n as r};

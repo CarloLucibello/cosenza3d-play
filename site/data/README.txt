@@ -46,6 +46,12 @@ Le stesse immagini a metà del lato, caricate sui telefoni, con le stesse fonti
 e licenze. Preparazione con scripts/ortofoto-telefono.py, da ripetere quando
 cambiano gli originali.
 
+marciapiedi.json
+Tracciati ricavati dalle strade e dai tag sidewalk di © OpenStreetMap
+contributors, estratti Overpass del 26 e 27 dicembre 2026, e dalle sagome
+EUBUCCO v0.2. Dove il tag manca la presenza è stimata con una regola.
+Preparazione con scripts/marciapiedi.py, vedi docs/marciapiedi.md.
+
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 

@@ -60,11 +60,14 @@ sulle ortofoto del 2025. est.webp è una resa derivata da vettori e rilievo;
 est.bin contiene quote assolute in decimetri, int16 little endian, 253×421
 campioni a 5 m. Preparazione con scripts/est.py, dopo scripts/collegamento.py.
 
-telefono/city.webp, corso.webp, collegamento.webp, ovest.webp, nord.webp, est.webp
-e valley.webp
-Le stesse immagini a metà del lato, caricate sui telefoni, con le stesse fonti
-e licenze. Preparazione con scripts/ortofoto-telefono.py, da ripetere quando
-cambiano gli originali.
+telefono/city.ktx2, corso.ktx2, collegamento.ktx2, ovest.ktx2, nord.ktx2, est.ktx2,
+valley.ktx2 e sky.ktx2
+Le stesse immagini a metà del lato (sky.webp a lato intero), capovolte in verticale,
+caricate sui telefoni, con le stesse fonti e licenze. Sono KTX2 con Basis Universal ETC1S,
+mipmap e trasferimento sRGB: il telefono li trascodifica in un worker in ETC2 o ASTC e li
+tiene compressi nella memoria della scheda grafica. Preparazione con
+scripts/ortofoto-telefono.py, da ripetere quando cambiano gli originali; il
+codificatore è Basis Universal © Binomial LLC, Apache 2.0, scaricato in .cache/basisu/.
 
 marciapiedi.json
 Tracciati ricavati dalle strade e dai tag sidewalk di © OpenStreetMap

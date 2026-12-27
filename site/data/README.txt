@@ -41,6 +41,11 @@ collegamento.bin contiene quote assolute in decimetri, int16 little endian,
 835×775 campioni a 5 m. Preparazione con scripts/collegamento.py, usando le
 tavole LiDAR e il parquet EUBUCCO presenti nella cache locale.
 
+telefono/city.webp, corso.webp, collegamento.webp, ovest.webp e valley.webp
+Le stesse immagini a metà del lato, caricate sui telefoni, con le stesse fonti
+e licenze. Preparazione con scripts/ortofoto-telefono.py, da ripetere quando
+cambiano gli originali.
+
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 

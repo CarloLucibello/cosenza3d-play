@@ -7,12 +7,12 @@
   <meta name="description" content="Aiuta a ricostruire Cosenza in 3D: scopri quali luoghi fotografare, proponi una foto o segnala un errore.">
   <link rel="icon" href="./drone.svg">
   <title>Contribuisci — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/contribuisci-BJxVcX4s.js"></script>
+  <script type="module" crossorigin src="./assets/contribuisci-CI8AfVKk.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-zi8eXa0H.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-EQDf6rTV.js">
   <link rel="modulepreload" crossorigin href="./assets/links-CnZpO75O.js">
-  <link rel="modulepreload" crossorigin href="./assets/link-account-CtPpmyXx.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-BtszhA_m.css">
+  <link rel="modulepreload" crossorigin href="./assets/link-account-hxt3yJ4j.js">
+  <link rel="stylesheet" crossorigin href="./assets/raccolta-B9ArY1bt.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -37,7 +37,10 @@
         <div class="atlas-left">
           <div class="atlas-toolbar">
             <label class="sector-picker">Settore<select id="sector-select"><option value="">Tutta la città</option></select></label>
-            <label class="check"><input id="missing-only" type="checkbox"> Dove servono foto</label>
+            <div class="atlas-toggles">
+              <label class="check"><input id="missing-only" type="checkbox"> Dove servono foto</label>
+              <label class="check"><input id="show-shots" type="checkbox"> Punti di scatto</label>
+            </div>
           </div>
           <div id="map-legend" class="map-legend"></div>
           <div class="map-frame" id="map-frame">
@@ -46,6 +49,7 @@
             </svg>
             <div id="map-sectors" aria-label="Seleziona un settore"></div>
             <div id="map-pins" aria-label="Seleziona un luogo" hidden></div>
+            <div id="map-shot-pins" role="group" aria-label="Seleziona un punto di scatto" hidden></div>
             <div class="map-north" aria-hidden="true">N<br>▲</div>
             <div class="map-scale" id="map-scale" aria-hidden="true"></div>
           </div>

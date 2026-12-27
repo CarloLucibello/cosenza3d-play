@@ -8,6 +8,12 @@ EUBUCCO v0.2, Calabria ITF6, filtro IT078045. Sagome riproiettate,
 semplificate per il contesto, con esclusioni per i due monumenti principali.
 Nel centro e sul Corso case, altezze e tetti sono ricavati dal LiDAR.
 https://docs.eubucco.com/latest/license/
+Colori dei tetti ricavati dall'ortofoto AGEA 2024, voli del 23 e 29 giugno
+2024: mediana dentro ogni sagoma, con correzione della tinta.
+© AGEA, https://geoportale.agea.gov.it/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Colori di alcuni muri letti dalle foto di Pianopera, Sailko e Benjamin Smith
+su Wikimedia Commons, CC BY-SA 4.0. Elenco in scripts/colori_muri.json.
 
 network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.

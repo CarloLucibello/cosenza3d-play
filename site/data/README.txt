@@ -79,7 +79,11 @@ marciapiedi.json
 Tracciati ricavati dalle strade e dai tag sidewalk di © OpenStreetMap
 contributors, estratti Overpass del 26 e 27 dicembre 2026, e dalle sagome
 EUBUCCO v0.2. Dove il tag manca la presenza è stimata con una regola.
-Preparazione con scripts/marciapiedi.py, vedi docs/marciapiedi.md.
+Tipi di superficie e segnaletica derivano dai tag delle stesse vie e dai
+nodi highway=crossing di OpenStreetMap del 27 dicembre 2026. Posizioni
+proiettate sull’asse della strada, sovrapposizioni tra estratti eliminate.
+Preparazione con scripts/marciapiedi.py, vedi docs/marciapiedi.md e
+docs/places/strade.md.
 
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
@@ -133,6 +137,10 @@ https://polyhaven.com/a/worn_mossy_plasterwall
 soil.webp — Grass Path 2, Rob Tuytel.
 Colore ricampionato per il suolo e il prato della corte.
 https://polyhaven.com/a/grass_path_2
+
+asphalt.webp — Asphalt 02, Rob Tuytel.
+Colore ricampionato per la grana e le fessure delle carreggiate.
+https://polyhaven.com/a/asphalt_02
 
 branches.webp — Island Tree 03, Rico Cilliers e Rob Tuytel.
 Quattro gruppi di foglie composti a partire dalla texture con trasparenza.

@@ -182,3 +182,11 @@ Foto e tavola derivata distribuite con licenza CC BY-SA 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
 Ritaglio e rettifica di 25 strisce, compensazione della luce e del colore,
 ricampionamento e bordi per le riduzioni di scala. Maschere in scripts/kennedy.mjs.
+
+seta.webp — intonaco della casa grigia sul Lungocrati de Seta.
+Sharon Hahn Darlin, Cosenza, Calabria, Italia, 23 aprile 2024
+https://commons.wikimedia.org/wiki/File:Cosenza,_Calabria,_Italia_%F0%9F%87%AE%F0%9F%87%B9_-_53674546593.jpg
+Foto e tavola derivata distribuite con licenza CC BY 2.0
+https://creativecommons.org/licenses/by/2.0/
+Cinque campioni ritagliati, rettificati e ricomposti dopo la compensazione
+della luce e del colore con scripts/seta.mjs.

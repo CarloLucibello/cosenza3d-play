@@ -97,8 +97,10 @@ EUBUCCO v0.2. Dove il tag manca la presenza è stimata con una regola.
 Tipi di superficie e segnaletica derivano dai tag delle stesse vie e dai
 nodi highway=crossing di OpenStreetMap del 27 dicembre 2026. Posizioni
 proiettate sull’asse della strada, sovrapposizioni tra estratti eliminate.
-Preparazione con scripts/marciapiedi.py, vedi docs/marciapiedi.md e
-docs/places/strade.md.
+Le corsie di manovra e le corsie di servizio dei bus sono a raso.
+Le larghezze dei marciapiedi usano il terreno LiDAR raccordato alle
+carreggiate. Preparazione con scripts/marciapiedi.py e scripts/suolo.mjs,
+vedi docs/marciapiedi.md e docs/places/strade.md.
 
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
@@ -178,6 +180,9 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ; dalle strade, i marcia
 i fiumi e le case di questa cartella; dalle aree (parcheggi, campi, piazze, parchi,
 cantieri) di © OpenStreetMap contributors, ODbL 1.0. Le classi sono una lettura
 dell'ortofoto riga per riga, non una copia: non contengono immagini.
+Le pendenze tengono conto delle correzioni di src/sedeStradale.ts.
+La build stima gli stalli dall'orientamento delle auto in auto.bin e
+dall'asfalto di questa carta. Metodo e limiti in docs/stalli.md.
 
 suolo-dettaglio.webp — quattro mappe grigie di 512 px, che si ripetono ogni metro circa:
 prato, erba secca e terra, ghiaia, asfalto e cemento. Derivate dai colori di

@@ -103,6 +103,16 @@ docs/places/strade.md.
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
+auto.bin e auto.json
+Posizione, orientamento, carrozzeria e colore di circa 20.000 auto in sosta, lette
+sull'ortofoto AGEA 2024 (voli del 23 e 29 giugno 2024, © AGEA, CC BY 4.0,
+https://geoportale.agea.gov.it/) con SAM 3.1 e spostate sulle strade e sugli
+edifici del gioco. Il colore del tetto è letto sull'ortofoto; le tinte che
+l'ortofoto non mostra (rosso e colori rari) sono sorteggiate nelle proporzioni
+del traffico italiano. Formato in auto.json. Preparazione con scripts/auto.py,
+vedi docs/auto-e-arredo.md. Derivati da dati OpenStreetMap ed EUBUCCO (ODbL 1.0)
+per la registrazione sulle strade.
+
 citta/ (generata alla build del sito)
 La città divisa in blocchi: geometrie, collisioni, texture dipinte e mappa, ricavate dai
 file .json e .bin di questa cartella, con le stesse fonti e licenze. Il gioco legge i
@@ -157,16 +167,33 @@ Colore ricampionato e usato per le variazioni di intonaco e pietra.
 https://polyhaven.com/a/worn_mossy_plasterwall
 
 soil.webp — Grass Path 2, Rob Tuytel.
-Colore ricampionato per il suolo e il prato della corte.
+Colore ricampionato per il prato della corte del Castello.
 https://polyhaven.com/a/grass_path_2
 
-asphalt.webp — Asphalt 02, Rob Tuytel.
-Colore ricampionato per la grana e le fessure delle carreggiate.
-https://polyhaven.com/a/asphalt_02
+suolo.webp — classi del suolo su tutta la città: un byte per quadrato di 2 m, con la
+classe (asfalto, lastre, cemento, ghiaia, terra, erba, incolto), la distanza dal muro più
+vicino e i grandi campi sportivi. Ricavate con scripts/suolo-classi.py dall'ortofoto
+AGEA 2024, voli del 23 e 29 giugno 2024, © AGEA, https://geoportale.agea.gov.it/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ; dalle strade, i marciapiedi,
+i fiumi e le case di questa cartella; dalle aree (parcheggi, campi, piazze, parchi,
+cantieri) di © OpenStreetMap contributors, ODbL 1.0. Le classi sono una lettura
+dell'ortofoto riga per riga, non una copia: non contengono immagini.
 
-branches.webp — Island Tree 03, Rico Cilliers e Rob Tuytel.
-Quattro gruppi di foglie composti a partire dalla texture con trasparenza.
-https://polyhaven.com/a/island_tree_03
+suolo-dettaglio.webp — quattro mappe grigie di 512 px, che si ripetono ogni metro circa:
+prato, erba secca e terra, ghiaia, asfalto e cemento. Derivate dai colori di
+ambientCG, licenza CC0, https://ambientcg.com : Grass004, Ground037, Gravel005 e
+Asphalt031, livellate e ricampionate con scripts/suolo-dettagli.py.
+
+alberi.bin
+Posizione, raggio e specie di circa 61.000 alberi letti sull'ortofoto AGEA 2024 (voli del 23 e 29 giugno 2024)
+con SAM 3.1 e il prompt «tree». L'altezza viene dal LiDAR MASE dove la chioma c'è ancora (31%), altrimenti è stimata.
+© AGEA, https://geoportale.agea.gov.it/ · CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Si rigenera con scripts/alberi.py (docs/alberi.md).
+
+erba.webp — fili d'erba, spighe, rosette e fiori dipinti dal codice di scripts/erba-atlante.mjs. Nessuna fonte esterna.
+
+branches.webp — rami con foglie di latifoglie, leccio, ulivo, pino, cipresso, salice e canne,
+dipinti dal codice di scripts/alberi-atlante.mjs. Nessuna fonte esterna.
 
 duomo-stone.webp — campione della calcarenite sulla facciata del Duomo di Cosenza.
 Fonte: Benjamin Smith, Cosenza - Duomo di Santa Maria Assunta - 09.jpg,

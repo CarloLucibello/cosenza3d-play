@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "cars": 19862,
+ "origin": [
+  -3120,
+  -4300
+ ],
+ "step_m": 0.1,
+ "heading_steps": 256,
+ "bodies": [
+  "utilitaria",
+  "compatta",
+  "crossover",
+  "familiare",
+  "furgoncino"
+ ],
+ "paints": [
+  "bianco",
+  "argento",
+  "grigio",
+  "grigio scuro",
+  "nero",
+  "blu",
+  "rosso",
+  "verde",
+  "beige",
+  "marrone",
+  "giallo",
+  "arancio",
+  "bordeaux"
+ ],
+ "layout": "x:u16, z:u16, heading:u8, flags:u8 (body in bits 0-2, paint in bits 3-6); one column after the other",
+ "source": "AGEA orthophoto 2024 (CC BY 4.0), SAM 3.1 prompt 'car', score >= 0.4; see scripts/auto.py",
+ "counts": {
+  "bodies": [
+   6177,
+   5483,
+   3396,
+   3052,
+   1754
+  ],
+  "paints": [
+   5979,
+   2746,
+   1973,
+   786,
+   3365,
+   1780,
+   1588,
+   627,
+   393,
+   208,
+   214,
+   100,
+   103
+  ]
+ }
+}

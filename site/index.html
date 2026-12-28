@@ -13,9 +13,10 @@
     const installed = navigator.standalone || matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches
     if (game || (installed && !query.has('sito'))) location.replace('./gioca.html' + location.search + location.hash)
   </script>
-  <script type="module" crossorigin src="./assets/preload-helper-DMGCcr4D.js"></script>
-  <script type="module" crossorigin src="./assets/raccolta-DiEMFlNb.js"></script>
-  <script type="module" crossorigin src="./assets/link-account-DUnftv8C.js"></script>
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/preload-helper-PPVm8Dsz.js"></script>
+  <script type="module" crossorigin src="./assets/raccolta-FbtXd2xn.js"></script>
+  <script type="module" crossorigin src="./assets/link-account-B7DNFJoq.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/style-Dogz-SUD.css">
 </head>
 <body>
@@ -81,6 +82,7 @@
         </div>
         <div class="contribution-links">
           <a href="./contribuisci.html#mappa"><strong>Dove servono foto</strong><span>Consulta i riferimenti per zona e scegli un edificio da fotografare.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+          <a href="./fotografa.html"><strong>Fotografa la città</strong><span>Riprendi un palazzo o una strada, anche dalla galleria.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
           <a href="./segnala.html"><strong>Hai trovato qualcosa da correggere?</strong><span>Segnala una facciata, una strada, un problema di gioco o una tua idea.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>

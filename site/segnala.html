@@ -7,13 +7,9 @@
   <meta name="description" content="Suggerisci una correzione o contribuisci con un riferimento al progetto Cosenza3d.">
   <link rel="icon" href="./drone.svg">
   <title>Segnala — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/segnala-BxMOtPi-.js"></script>
+  <script type="module" crossorigin src="./assets/segnala-CPnhOUl_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-dMiN3i5w.js">
-  <link rel="modulepreload" crossorigin href="./assets/links-CkiA4KwG.js">
-  <link rel="modulepreload" crossorigin href="./assets/gps-Dx3sRe6y.js">
-  <link rel="modulepreload" crossorigin href="./assets/bozza-BNEUPBsv.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-DpWuE1ic.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-Dogz-SUD.css">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -25,7 +21,7 @@
   </header>
   <main id="main" class="shell section report-page">
     <header class="page-heading"><div><h1 id="report-heading">Segnala un errore o un’idea</h1><p id="report-intro">Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
-    <div class="report-layout">
+    <div class="report-layout" id="single-report">
       <form class="report-form" id="report-form">
         <div class="draft-notice" id="report-offline">La raccolta online è in preparazione. Puoi già preparare e scaricare sul tuo dispositivo una scheda, anche con una foto, da condividere con chi lavora al progetto.</div>
         <p id="report-online" class="photo-note" hidden>Puoi inviare una segnalazione testuale come ospite. Per inviare una foto serve un account. La scheda resta su questo dispositivo durante l’accesso.</p>
@@ -116,6 +112,94 @@
           <p>Nel gioco, apri <strong>Pausa → Segnala qui</strong> per allegare la posizione e la direzione dello sguardo.</p>
           <p>Puoi anche scegliere un soggetto nella mappa fotografica e partire dalle indicazioni per il sopralluogo.</p>
           <a href="./contribuisci.html#mappa" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
+        </section>
+        <section>
+          <h2>Più scatti dello stesso luogo?</h2>
+          <p>Riunisci le foto in una sequenza per la ricostruzione 3D.</p>
+          <a id="report-survey" href="./segnala.html?rilievo" class="text-link">Prepara un rilievo fotografico <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+    </div>
+    <div class="report-layout" id="survey-layout" hidden>
+      <p class="draft-notice" id="survey-offline" hidden>L’invio di sequenze è in preparazione. La guida alle riprese e la scheda scaricabile con una foto sono già disponibili.</p>
+      <form class="report-form survey-form" id="survey-form" novalidate hidden>
+        <p id="survey-local" class="draft-notice">Il dispositivo conserva la bozza e le foto fino a 7 giorni. Prima di accedere tieni aperta questa scheda. Dopo l’accesso puoi riprendere il rilievo dallo stesso browser e con lo stesso account.</p>
+        <p id="survey-access" class="draft-notice" hidden>Accedi con l’account con cui hai iniziato l’invio per aprire il rilievo. <a href="./account.html">Vai all’account</a></p>
+        <fieldset id="survey-fields" class="report-fields" aria-label="Dati del rilievo">
+          <label for="survey-place">Luogo</label>
+          <input id="survey-place" type="text" maxlength="160" placeholder="Es. Piazza della Riforma, fronte est" required>
+          <label for="survey-description">Descrizione <span class="muted">(facoltativa)</span></label>
+          <textarea id="survey-description" rows="2" maxlength="4000" placeholder="Data del rilievo, lato della strada o percorso seguito"></textarea>
+          <section class="survey-section" aria-labelledby="survey-shots-heading">
+            <h2 id="survey-shots-heading">Scatti in ordine</h2>
+            <p class="photo-note muted">Carica gli originali nell’ordine di ripresa e riserva almeno una vista completa per il confronto finale. Puoi spostare gli scatti qui sotto.</p>
+            <div class="actions">
+              <button type="button" class="button secondary" id="survey-pick">Aggiungi foto</button>
+              <input id="survey-files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,.heic,.heif" multiple hidden>
+            </div>
+            <p class="photo-note muted">Da 2 a 60 foto. Fino a 30 MB per originale e 600 MB complessivi, comprese le copie per la revisione.</p>
+            <p id="survey-pick-status" class="site-status" role="status"></p>
+            <p id="survey-counts" class="photo-note survey-counts" aria-live="polite"></p>
+            <ol id="survey-shots" class="survey-shots" hidden></ol>
+          </section>
+          <section class="survey-section" aria-labelledby="survey-coverage-heading">
+            <h2 id="survey-coverage-heading">Copertura e misure</h2>
+            <p class="photo-note muted">Confronta le anteprime e spunta le viste che hai. I punti ancora da controllare accompagnano il rilievo.</p>
+            <div id="survey-coverage" class="survey-coverage">
+              <label class="check"><input type="checkbox" value="frontale"> Frontale completa</label>
+              <label class="check"><input type="checkbox" value="sinistra"> Scorcio da sinistra</label>
+              <label class="check"><input type="checkbox" value="destra"> Scorcio da destra</label>
+              <label class="check"><input type="checkbox" value="dettagli"> Dettagli ravvicinati</label>
+            </div>
+            <p id="survey-gaps" class="draft-notice" aria-live="polite"></p>
+            <label for="survey-gaps-note">Lacune da segnalare <span class="muted">(facoltative)</span></label>
+            <textarea id="survey-gaps-note" rows="2" maxlength="3750" placeholder="Es. Base del portone coperta da un’auto nelle foto 3–6"></textarea>
+            <label for="survey-measures">Misure e punti di controllo <span class="muted">(se disponibili)</span></label>
+            <textarea id="survey-measures" rows="3" maxlength="4000" placeholder="Es. Portone, larghezza interna 2,42 m (metro, foto 5). Indica estremi e unità di misura."></textarea>
+          </section>
+          <section class="survey-section" aria-labelledby="survey-rights-heading">
+            <h2 id="survey-rights-heading">Autore e uso delle foto</h2>
+            <label for="survey-credit">Nome o pseudonimo dell’autore per i crediti</label>
+            <input id="survey-credit" type="text" maxlength="120" required>
+            <label for="survey-terms">Licenza o fonte del permesso <span class="muted">(se applicabile)</span></label>
+            <textarea id="survey-terms" rows="2" maxlength="1000" placeholder="Es. Foto mie. Oppure indica licenza, fonte e condizioni compatibili con gli usi qui sotto."></textarea>
+            <p class="photo-note muted">Gli originali possono contenere coordinate GPS e altri metadati. Originali, copie per la revisione e coordinate GPS restano privati. <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Informativa sulla privacy ↗</a></p>
+            <label class="check survey-consent"><input id="survey-consent" type="checkbox" required> <span>Inviando questo rilievo dichiaro di poter autorizzare l’uso delle foto e autorizzo Cosenza3d a conservare privatamente gli originali e a usare gli scatti per la revisione, la ricostruzione 3D e la creazione di texture, anche per pubblicare i modelli e le texture derivati con i relativi crediti.</span></label>
+          </section>
+        </fieldset>
+        <div class="survey-transfer" id="survey-transfer" hidden>
+          <label for="survey-progress" id="survey-progress-label">Foto archiviate</label>
+          <progress id="survey-progress" value="0" max="1"></progress>
+          <p class="photo-note muted" id="survey-retry-note">Dall’inizio dell’invio hai 7 giorni per riprenderlo. Ordine, ruoli e altri dati del rilievo sono fissati al primo tentativo.</p>
+          <p class="photo-note" id="survey-transfer-code" hidden>Codice del rilievo <strong></strong></p>
+        </div>
+        <div class="actions" id="survey-actions">
+          <button type="submit" class="button primary" id="survey-send" disabled>Invia rilievo</button>
+          <button type="button" class="text-link" id="survey-discard" hidden>Scarta bozza</button>
+        </div>
+        <p class="site-status" id="survey-status" role="status" tabindex="-1"></p>
+      </form>
+      <section id="survey-receipt" class="report-form" tabindex="-1" aria-labelledby="survey-receipt-heading" hidden>
+        <h2 id="survey-receipt-heading">Rilievo ricevuto</h2>
+        <p>Codice di conferma <strong id="survey-code"></strong></p>
+        <div id="survey-local-cleanup" class="draft-notice" hidden>
+          <p id="survey-clean-status" role="status">La bozza è ancora sul dispositivo.</p>
+          <button id="survey-clean" type="button" class="text-link">Riprova a eliminarla</button>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="./segnala.html?rilievo">Nuovo rilievo</a>
+          <a class="text-link" href="./account.html">I miei contributi</a>
+        </div>
+      </section>
+      <aside class="report-aside">
+        <section>
+          <h2>Prima di inviare</h2>
+          <p>Controlla la continuità fra gli scatti, segna le parti coperte da ostacoli e riserva alcune viste per la verifica del modello.</p>
+          <a href="./contribuisci.html#come-fotografare" class="text-link">Leggi la guida alle riprese <span aria-hidden="true">→</span></a>
+        </section>
+        <section>
+          <h2>Hai uno scatto solo?</h2>
+          <a href="./segnala.html?tipo=foto" id="survey-single" class="text-link">Proponi una foto <span aria-hidden="true">→</span></a>
         </section>
       </aside>
     </div>

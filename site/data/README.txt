@@ -174,3 +174,11 @@ Fonte: Benjamin Smith, Cosenza - Duomo di Santa Maria Assunta - 09.jpg,
 CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 Ritaglio e rettifica prospettica di un campo di facciata di circa 1,6 × 1,55 m;
 ricampionato a 256 × 248 px e sfumato sui bordi. Usato soltanto sul timpano.
+
+kennedy.webp — laterizi, pannelli, architravi e bordi delle logge di Piazza Kennedy.
+Benjamin Smith, Cosenza - Piazza Kennedy - 2.jpg, 8 marzo 2026
+https://commons.wikimedia.org/wiki/File:Cosenza_-_Piazza_Kennedy_-_2.jpg
+Foto e tavola derivata distribuite con licenza CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Ritaglio e rettifica di 25 strisce, compensazione della luce e del colore,
+ricampionamento e bordi per le riduzioni di scala. Maschere in scripts/kennedy.mjs.

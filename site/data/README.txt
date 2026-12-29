@@ -184,6 +184,12 @@ Le pendenze tengono conto delle correzioni di src/sedeStradale.ts.
 La build stima gli stalli dall'orientamento delle auto in auto.bin e
 dall'asfalto di questa carta. Metodo e limiti in docs/stalli.md.
 
+piazzali.json — contorni, materiale e direzione delle aree pavimentate.
+© OpenStreetMap contributors, ODbL 1.0, estratti Overpass della città;
+verifica e contorni integrativi dall'ortofoto AGEA 2024, CC BY 4.0.
+Il rilievo speditivo in scripts/piazzali-rilievi.json indica le foto di
+riferimento. Rigenerazione e criteri in docs/suolo.md.
+
 suolo-dettaglio.webp — quattro mappe grigie di 512 px, che si ripetono ogni metro circa:
 prato, erba secca e terra, ghiaia, asfalto e cemento. Derivate dai colori di
 ambientCG, licenza CC0, https://ambientcg.com : Grass004, Ground037, Gravel005 e

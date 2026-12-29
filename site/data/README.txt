@@ -123,15 +123,12 @@ vedi docs/marciapiedi.md e docs/places/strade.md.
 Le banche dati elaborate da EUBUCCO e OpenStreetMap sono disponibili
 con licenza ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 
-auto.bin e auto.json
-Posizione, orientamento, carrozzeria e colore di circa 20.000 auto in sosta, lette
-sull'ortofoto AGEA 2024 (voli del 23 e 29 giugno 2024, © AGEA, CC BY 4.0,
-https://geoportale.agea.gov.it/) con SAM 3.1 e spostate sulle strade e sugli
-edifici del gioco. Il colore del tetto è letto sull'ortofoto; le tinte che
-l'ortofoto non mostra (rosso e colori rari) sono sorteggiate nelle proporzioni
-del traffico italiano. Formato in auto.json. Preparazione con scripts/auto.py,
-vedi docs/auto-e-arredo.md. Derivati da dati OpenStreetMap ed EUBUCCO (ODbL 1.0)
-per la registrazione sulle strade.
+stalli.json
+97 file di strisce per 354 posti, stimate dalle file di auto rilevate con
+SAM 3.1 sull'ortofoto AGEA 2024 (voli del 23 e 29 giugno 2024, © AGEA,
+CC BY 4.0, https://geoportale.agea.gov.it/). Allineamento alle strade e agli
+edifici da OpenStreetMap ed EUBUCCO (ODbL 1.0). Le misure provengono dalla
+tabella delle strade della versione v0.0.95. Metodo e limiti in docs/stalli.md.
 
 citta/ (generata alla build del sito)
 La città divisa in blocchi: geometrie, collisioni, texture dipinte e mappa, ricavate dai
@@ -200,8 +197,6 @@ i fiumi e le case di questa cartella; dalle aree (parcheggi, campi, piazze, parc
 cantieri) di © OpenStreetMap contributors, ODbL 1.0. Le classi sono una lettura
 dell'ortofoto riga per riga, non una copia: non contengono immagini.
 Le pendenze tengono conto delle correzioni di src/sedeStradale.ts.
-La build stima gli stalli dall'orientamento delle auto in auto.bin e
-dall'asfalto di questa carta. Metodo e limiti in docs/stalli.md.
 
 piazzali.json — contorni, materiale e direzione delle aree pavimentate.
 © OpenStreetMap contributors, ODbL 1.0, estratti Overpass della città;

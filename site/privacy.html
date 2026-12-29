@@ -4,14 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172731">
+  <meta name="description" content="Quali dati raccoglie Cosenza3d quando invii foto e segnalazioni, come li usa e come chiedere di cancellarli.">
   <link rel="icon" href="./drone.svg">
   <title>Privacy della raccolta — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/privacy-DJ-yJYl9.js"></script>
+  <script type="module" crossorigin src="./assets/privacy-B1DZHPyr.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-BSWxd2Mo.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-CBMjTArD.js">
   <link rel="modulepreload" crossorigin href="./assets/schermo-intero-TxTEHl_m.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-Br7HmDgG.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BIht1av_.css">
+  <meta property="og:site_name" content="Cosenza3d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Privacy della raccolta — Cosenza3d">
+  <meta property="og:description" content="Quali dati raccoglie Cosenza3d quando invii foto e segnalazioni, come li usa e come chiedere di cancellarli.">
+  <meta property="og:url" content="https://carlolucibello.github.io/cosenza3d-play/privacy.html">
+  <meta property="og:image" content="https://carlolucibello.github.io/cosenza3d-play/anteprima.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La confluenza del Crati e del Busento e il centro storico ricostruiti nel gioco">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -25,7 +37,7 @@
     <header class="page-heading"><div><h1>Privacy della raccolta</h1></div></header>
     <p id="privacy-offline">La scheda scaricabile si prepara sul dispositivo. Scegli tu se condividere il file e con chi.</p>
     <h2>Fotografa la città</h2>
-    <p>La prima foto si scatta senza account. La fotocamera e, con il tuo permesso, la posizione e l’orientamento del telefono servono a collegare gli scatti ai palazzi. Dalla galleria leggiamo i dati disponibili. Conserviamo la bozza nel browser fino a sette giorni, come per i rilievi.</p>
+    <p>La prima foto si scatta senza account. La fotocamera e, con il tuo permesso, la posizione e l’orientamento del telefono servono a collegare gli scatti ai palazzi. Dalla galleria leggiamo i dati disponibili. Conserviamo la bozza nel browser fino a sette giorni, anche senza account.</p>
     <p>Lo ZIP locale contiene le copie JPEG senza metadati incorporati e un elenco separato con orari, posizioni, precisione, direzioni e inclinazioni, quando disponibili. Può mostrare volti e targhe. Tienilo privato.</p>
     <div id="privacy-online" hidden>
       <p class="draft-notice" id="privacy-collaudo" hidden>Questa raccolta locale serve al collaudo con dati fittizi.</p>
@@ -39,28 +51,30 @@
         <p id="privacy-conservazione"></p>
         <h2>Servizi e trasferimenti</h2>
         <p>Usiamo Supabase per account e database e Cloudflare R2 per i file privati. Google e Facebook intervengono se scegli il relativo pulsante di accesso.</p>
+        <p id="privacy-antibot" hidden>Alla registrazione con email usiamo Cloudflare Turnstile per distinguere le persone dai programmi automatici. Cloudflare riceve l’indirizzo IP e alcuni dati tecnici del browser.</p>
         <p id="privacy-fornitori"></p>
         <p id="privacy-trasferimenti"></p>
       </section>
       <h2>Quali dati raccogliamo</h2>
       <p>Per capire che cosa migliorare, conserviamo il testo, il luogo, gli eventuali link e la vista nel gioco che invii. Per contenere gli abusi negli invii da ospite conserviamo un’impronta della rete di provenienza per un giorno, con pulizia oraria.</p>
       <p>Per accedere usiamo la tua email. Se entri con Google o Facebook riceviamo da loro email, nome, immagine del profilo e identificativo dell’account. Per attribuire i contributi conserviamo il nome o pseudonimo e l’eventuale link social che indichi. Le foto richiedono un account. Riceviamo la copia per la revisione e l’originale, che può includere coordinate GPS e altri metadati.</p>
-      <p>Per i rilievi fotografici conserviamo anche l’ordine e il ruolo degli scatti, le indicazioni su misure e parti scoperte e le condizioni d’uso che indichi.</p>
+      <p>Per ogni serie conserviamo anche l’edificio scelto, l’ordine e il ruolo degli scatti. Per gli scatti dal vivo riceviamo un solo file, già senza metadati incorporati. Per quelli dalla galleria riceviamo l’originale e una copia per la revisione.</p>
       <h2>Come usiamo le foto</h2>
-      <p>Per inviare da <strong>Fotografa la città</strong> devi avere almeno 18 anni e aver scattato le foto. L’invio comprende originali, copie, edificio scelto, ordine e dati degli scatti. Autorizzi la revisione privata, le misure e la pubblicazione di modelli e texture derivati per il gioco. Puoi cambiare lo pseudonimo proposto nel profilo.</p>
-      <p>Chi si occupa della revisione consulta le schede e i file in privato. Per le foto singole, con l’invio autorizzi la revisione e la creazione di texture per il gioco.</p>
-      <p>Per i rilievi fotografici, l’autorizzazione comprende anche la ricostruzione 3D e la pubblicazione dei modelli e delle texture derivati. Le viste riservate servono a confrontare il risultato con il luogo fotografato. Originali, copie per la revisione e coordinate GPS restano privati.</p>
+      <p>Per inviare da <strong>Fotografa la città</strong> devi avere almeno 18 anni e aver scattato le foto. L’invio comprende le foto, l’edificio scelto, l’ordine e i dati degli scatti. Autorizzi la revisione privata, le misure e la pubblicazione di modelli e texture derivati per il gioco. Il consenso è uno solo, uguale per ogni invio. Puoi cambiare lo pseudonimo proposto nel profilo.</p>
+      <p>Chi si occupa della revisione consulta le schede e i file in privato. Alcune foto di ogni serie restano riservate: servono a confrontare il risultato con il luogo fotografato. Originali, copie per la revisione e coordinate GPS restano privati.</p>
       <p>Sulla mappa possono comparire conteggi per luogo delle foto approvate. Quando usiamo una foto, colleghiamo il suo utilizzo ai crediti con il nome o pseudonimo indicato.</p>
       <h2>Bozze e invii interrotti</h2>
-      <p>Le bozze della scheda singola salvate nel browser per riprenderla dopo l’accesso scadono dopo un giorno. Il sistema elimina le schede singole con caricamento incompleto dopo due giorni.</p>
-      <p>Il browser conserva la bozza del rilievo, gli originali e le copie per la revisione fino a sette giorni dall’ultimo salvataggio o, dopo l’avvio dell’invio, dal primo tentativo. Prima dell’accesso puoi riprendere la bozza dalla stessa scheda. Dopo l’accesso puoi tornare al rilievo dallo stesso browser con il tuo account. Il browser rimuove la bozza quando l’invio è completato o quando la scarti e rimuove le bozze scadute al prossimo utilizzo dell’archivio locale.</p>
-      <p>Un rilievo incompleto si può riprendere entro sette giorni dalla registrazione. Trascorso questo termine, la pulizia del servizio elimina le schede senza foto già passate in archivio. Per chiedere la cancellazione di un rilievo interrotto con foto già archiviate, usa il contatto qui sotto.</p>
+      <p>Il browser conserva la bozza delle foto, con le copie per la revisione, fino a sette giorni dall’ultimo salvataggio o, dopo l’avvio dell’invio, dal primo tentativo. La bozza si salva anche senza account: prima dell’accesso chi usa lo stesso browser può ritrovarla. Dopo l’accesso la riprende solo chi usa quell’account. Il browser la rimuove quando l’invio è completato o quando la scarti, e rimuove le bozze scadute al prossimo utilizzo dell’archivio locale.</p>
+      <p>Una bozza contiene al massimo 60 foto e 600 MB, e ogni account può inviare fino a 60 serie al giorno. Se l’archivio delle foto è pieno, l’invio si ferma e la bozza resta nel browser.</p>
+      <p>Una serie incompleta si può riprendere entro sette giorni dalla registrazione. Trascorso questo termine, la pulizia del servizio elimina le schede senza foto già passate in archivio. Per chiedere la cancellazione di una serie interrotta con foto già archiviate, usa il contatto qui sotto.</p>
+      <p>Mentre accedi, il testo di una segnalazione resta nella scheda del browser. Sparisce quando la chiudi o quando riprendi la bozza.</p>
+      <p>Chi ha già inviato una foto singola o un rilievo con le schede precedenti resta coperto dalle condizioni che aveva accettato allora.</p>
       <h2 id="cancellazione">Come cancellare i tuoi dati</h2>
       <p>Scrivi a <a href="mailto:cosenza3d@gmail.com">cosenza3d@gmail.com</a> dall’indirizzo del tuo account e chiedi la cancellazione. Entro un mese eliminiamo l’account, il profilo, le foto e le segnalazioni collegate e ti avvisiamo. Se entri con Facebook puoi anche rimuovere Cosenza3d dalle app collegate nelle impostazioni di Facebook.</p>
       <h2>Come esercitare i tuoi diritti</h2>
       <p>Al contatto del titolare puoi chiedere accesso, rettifica, cancellazione e limitazione del trattamento. Puoi inoltre opporti al trattamento, chiedere la portabilità o revocare il consenso nei casi in cui si applicano. Per aiutarci a trovare una scheda, indica il codice ricevuto all’invio. Puoi rivolgerti al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
     </div>
   </main>
-  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./data/README.txt">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./crediti.html">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
 </body>
 </html>

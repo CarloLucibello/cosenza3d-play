@@ -4,27 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172731">
+  <meta name="description" content="Scatta o scegli le foto di un palazzo o di una strada di Cosenza e inviale per aiutare a ricostruire la città in 3D.">
   <link rel="icon" href="./drone.svg">
   <title>Fotografa la città — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/fotografa-BayXycG4.js"></script>
+  <script type="module" crossorigin src="./assets/fotografa-Cvk65Ctt.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/areas-CMYTLYrj.js">
-  <link rel="modulepreload" crossorigin href="./assets/geo-B0Zwrd-G.js">
-  <link rel="modulepreload" crossorigin href="./assets/gps-Dx3sRe6y.js">
-  <link rel="modulepreload" crossorigin href="./assets/foto-DpjTKyOO.js">
-  <link rel="modulepreload" crossorigin href="./assets/bozza-rilievo-B_TOLXK5.js">
-  <link rel="modulepreload" crossorigin href="./assets/serie-0UxcFlz3.js">
+  <link rel="modulepreload" crossorigin href="./assets/links-D89TUpeR.js">
+  <link rel="modulepreload" crossorigin href="./assets/geo-BjWIKCOo.js">
+  <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
+  <link rel="modulepreload" crossorigin href="./assets/serie-PRXAe1rT.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-BSWxd2Mo.js">
-  <link rel="modulepreload" crossorigin href="./assets/invio-CioUKOYq.js">
-  <link rel="stylesheet" crossorigin href="./assets/fotografa-CK38UHj5.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-Br7HmDgG.css">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-CBMjTArD.js">
+  <link rel="stylesheet" crossorigin href="./assets/fotografa-DIHX6XXJ.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BIht1av_.css">
+  <meta property="og:site_name" content="Cosenza3d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Fotografa la città — Cosenza3d">
+  <meta property="og:description" content="Scatta o scegli le foto di un palazzo o di una strada di Cosenza e inviale per aiutare a ricostruire la città in 3D.">
+  <meta property="og:url" content="https://carlolucibello.github.io/cosenza3d-play/fotografa.html">
+  <meta property="og:image" content="https://carlolucibello.github.io/cosenza3d-play/anteprima.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La confluenza del Crati e del Busento e il centro storico ricostruiti nel gioco">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="capture">
   <header class="site-header">
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="36" height="36" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./contribuisci.html#mappa">Atlante</a><a href="./account.html" id="photo-account" hidden>Accedi</a></nav>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html#mappa">Atlante</a><a href="./account.html" id="photo-account" hidden>Accedi</a></nav>
     </div>
   </header>
   <main>
@@ -38,13 +47,15 @@
       </button>
       <div class="zoom"><button id="zoom-in" type="button" aria-label="Ingrandisci">+</button><button id="zoom-out" type="button" aria-label="Riduci">−</button></div>
       <span id="photo-scale"></span>
-      <small><a href="./data/README.txt" target="_blank" rel="noopener">EUBUCCO · © OpenStreetMap</a></small>
+      <span id="map-legend"><i aria-hidden="true"></i>Servono foto</span>
+      <small><a href="./crediti.html" target="_blank" rel="noopener">EUBUCCO · © OpenStreetMap</a></small>
     </section>
     <section class="capture-panel" aria-labelledby="capture-title">
-      <div class="capture-controls">
+      <div class="capture-controls" id="controls">
         <p id="kicker" class="eyebrow">Cosenza · Raccolta fotografica</p>
         <h1 id="capture-title">Fotografa la città</h1>
         <p id="tip">Inquadra un palazzo, dal portone al tetto.</p>
+        <div id="place-card" hidden><strong id="place-name"></strong><span id="place-missing"></span><small id="place-note"></small></div>
         <p id="capture-status" role="status"></p>
         <noscript>Attiva JavaScript per scattare e scegliere le foto.</noscript>
         <div id="groups" hidden>
@@ -54,6 +65,7 @@
             <button type="button" id="next" aria-label="Serie successiva">›</button>
           </div>
           <div id="strip" aria-label="Foto in ordine di scatto"></div>
+          <button type="button" id="same" class="button secondary" hidden>Stesso palazzo per tutte</button>
           <label id="measure-label" hidden>Misura facoltativa<input id="measure" maxlength="160" placeholder="Es. portale largo 2,40 m"></label>
         </div>
         <button type="button" id="unselect" class="text-link" hidden>Cambia palazzo</button>
@@ -70,7 +82,7 @@
           </button>
           <button id="pick-photos" class="text-link" type="button" disabled>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>
-            Carica dalla galleria
+            <span>Carica dalla galleria</span>
           </button>
           <input type="file" id="gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple hidden>
         </div>
@@ -79,7 +91,13 @@
           <div class="send-settings"><label class="check" id="wifi-label"><input type="checkbox" id="wifi"> Solo con il Wi-Fi</label><a id="credit" href="./account.html" hidden></a></div>
           <button id="send" class="button primary" type="button" aria-describedby="photo-consent">Accedi per inviare</button>
         </div>
-        <div class="capture-foot"><button type="button" id="discard" class="text-link" hidden>Scarta</button><span id="offline" hidden>Prova locale · Invio disattivato</span><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy ↗</a></div>
+        <section id="thanks" tabindex="-1" aria-labelledby="thanks-title" hidden>
+          <h2 id="thanks-title"></h2>
+          <p id="thanks-codes"></p>
+          <p>Una persona controlla le foto. Quando entrano nel gioco lo vedi in «I miei contributi».</p>
+          <div class="actions"><button type="button" id="again" class="button primary">Fotografa ancora</button><a class="button secondary" href="./account.html">I miei contributi</a></div>
+        </section>
+        <div class="capture-foot"><button type="button" id="discard" class="text-link" hidden>Scarta</button><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy ↗</a></div>
       </div>
     </section>
   </main>

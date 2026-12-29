@@ -8,14 +8,14 @@
     <link rel="icon" href="./drone.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Cosenza3d</title>
-    <script type="module" crossorigin src="./assets/gioca-BU-foJoh.js"></script>
+    <script type="module" crossorigin src="./assets/gioca-J7UsHFyG.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
     <link rel="modulepreload" crossorigin href="./assets/three-BiNbasmO.js">
     <link rel="modulepreload" crossorigin href="./assets/links-D89TUpeR.js">
     <link rel="modulepreload" crossorigin href="./assets/geo-BjWIKCOo.js">
     <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
-    <link rel="stylesheet" crossorigin href="./assets/gioca-DmbiPPC6.css">
+    <link rel="stylesheet" crossorigin href="./assets/gioca-DYoL9IDc.css">
     <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -69,6 +69,7 @@
       </header>
       <div id="daytime" class="glass" hidden><label for="hour">Ora del giorno</label><output id="clock" for="hour"></output><input type="range" id="hour"></div>
       <div id="marks"></div>
+      <button id="update" class="primary" hidden></button>
       <div id="reticle" aria-hidden="true"><i></i></div>
       <div role="status" id="notice"></div>
       <div id="route" class="glass" hidden><div><span id="leg"></span><span id="timer"></span></div><progress id="progress" value="0" max="90"></progress></div>
@@ -94,6 +95,7 @@
       <div class="dialog-body">
         <div class="dialog-title">
           <h2 id="title"></h2>
+          <span id="version" hidden>Versione 0.0.78</span>
           <button id="locate" title="Parti a piedi dalla posizione attuale"><svg><use href="#i-locate"/></svg>Localizzami a piedi</button>
           <button class="icon" id="close" aria-label="Chiudi" autofocus><svg><use href="#i-x"/></svg></button>
         </div>
@@ -109,6 +111,7 @@
         <progress id="loading-progress" aria-label="Caricamento di Cosenza3d" value="0" max="100"></progress>
         <span id="loading-percent" aria-hidden="true">0%</span>
       </div>
+      <span id="loading-version">Versione 0.0.78</span>
     </div>
     <dialog id="rotate" aria-labelledby="turn-title" aria-describedby="turn-hint">
       <svg viewBox="0 0 84 84" aria-hidden="true">

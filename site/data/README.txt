@@ -81,8 +81,18 @@ sulle ortofoto del 2025. est.webp è una resa derivata da vettori e rilievo;
 est.bin contiene quote assolute in decimetri, int16 little endian, 253×421
 campioni a 5 m. Preparazione con scripts/est.py, dopo scripts/collegamento.py.
 
+rende.json, rende.webp e rende.bin
+Rende da Commenda a Villaggio Europa, tile X −2700…350 m, Z −7060…−4060 m, con
+edifici e reti a nord di Z −4660 e a ovest di X −2300. EUBUCCO v0.2, Calabria
+ITF6, e © OpenStreetMap contributors, estratto Overpass del 29 dicembre 2026. Case, altezze, tetti,
+alberi e quote dei ponti dal LiDAR del 2009; gli edifici costruiti o demoliti
+dopo sono corretti sulle ortofoto del 2025. rende.webp è una resa derivata da
+vettori e rilievo; rende.bin contiene quote assolute in decimetri, int16 little
+endian, 611×601 campioni a 5 m. Preparazione con scripts/rende.py, dopo
+scripts/nord.py e scripts/est.py.
+
 telefono/city.ktx2, corso.ktx2, collegamento.ktx2, ovest.ktx2, nord.ktx2, est.ktx2,
-valley.ktx2 e sky.ktx2
+rende.ktx2, valley.ktx2 e sky.ktx2
 Le stesse immagini a metà del lato (sky.webp a lato intero), capovolte in verticale,
 caricate sui telefoni, con le stesse fonti e licenze. Sono KTX2 con Basis Universal ETC1S,
 mipmap e trasferimento sRGB: il telefono li trascodifica in un worker in ETC2 o ASTC e li
@@ -92,10 +102,10 @@ codificatore è Basis Universal © Binomial LLC, Apache 2.0, scaricato in .cache
 
 marciapiedi.json
 Tracciati ricavati dalle strade e dai tag sidewalk di © OpenStreetMap
-contributors, estratti Overpass del 26 e 27 dicembre 2026, e dalle sagome
+contributors, estratti Overpass del 26, 27 e 29 dicembre 2026, e dalle sagome
 EUBUCCO v0.2. Dove il tag manca la presenza è stimata con una regola.
 Tipi di superficie e segnaletica derivano dai tag delle stesse vie e dai
-nodi highway=crossing di OpenStreetMap del 27 dicembre 2026. Posizioni
+nodi highway=crossing di OpenStreetMap del 27 e 29 dicembre 2026. Posizioni
 proiettate sull’asse della strada, sovrapposizioni tra estratti eliminate.
 Le corsie di manovra e le corsie di servizio dei bus sono a raso.
 Le larghezze dei marciapiedi usano il terreno LiDAR raccordato alle
@@ -128,7 +138,8 @@ EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,
 riferimenti, fonti e licenze delle fotografie dal catalogo in
 docs/riferimenti/. Le immagini originali si consultano presso le fonti.
 
-terrain.bin, valley.bin, ovest.bin, collegamento.bin, nord.bin, est.bin, altezze e tetti degli edifici
+terrain.bin, valley.bin, ovest.bin, collegamento.bin, nord.bin, est.bin,
+rende.bin, altezze e tetti degli edifici
 Ministero dell'Ambiente e della Sicurezza Energetica, Piano Straordinario
 di Telerilevamento Ambientale, prodotti LiDAR a 1 m della Calabria, voli
 del 2009, 2011 e 2014. https://sim.mase.gov.it/pst
@@ -143,7 +154,7 @@ TINITALY, a digital elevation model of Italy with a 10 meters cell size
 https://doi.org/10.13127/tinitaly/1.1
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Ritaglio e ricampionamento del rilievo originario. Quote assolute in
-decimetri, int16 little endian. Griglie 349×499 a 5 m e 401×401 a 30 m.
+decimetri, int16 little endian. Griglie 349×499 a 5 m e 401×551 a 30 m.
 A ovest, 577×361 campioni a 5 m, centro UTM 33N E 606570, N 4351880.
 A ovest il terreno è adattato alle gradinate dello stadio, al Campo Scuola e
 alle torri, dove il rilievo mostra uno scavo di cantiere.

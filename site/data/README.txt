@@ -15,6 +15,14 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Colori di alcuni muri letti dalle foto di Pianopera, Sailko e Benjamin Smith
 su Wikimedia Commons, CC BY-SA 4.0. Elenco in scripts/colori_muri.json.
 
+Identificazione di due facciate nel centro storico
+Piazza Valdesi, Agenzia del Demanio, fascicolo CSD0003, pagina 2.
+https://www.agenziademanio.it/export/sites/demanio/download/documentigare_2019_2/190614_DRC_Lotto-6_SK_CSD0003_Fascicolo-Immobiliare-.pdf
+Piazza Tommaso Ortale, Catalogo generale dei Beni Culturali, scheda di San Gaetano.
+https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/1800006677CS
+Le fotografie usate per i confronti, con autori e licenze, sono elencate
+in docs/riferimenti/indice.md. I modelli sono costruiti a mano.
+
 Schede degli edifici in buildings.json, collegamento.json, ovest.json,
 nord.json ed est.json
 © ISTAT, 15° Censimento generale della popolazione e delle abitazioni,

@@ -7,15 +7,15 @@
   <meta name="description" content="Scatta o scegli le foto di un palazzo o di una strada di Cosenza e inviale per aiutare a ricostruire la città in 3D.">
   <link rel="icon" href="./drone.svg">
   <title>Fotografa la città — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/fotografa-CV3MsugX.js"></script>
+  <script type="module" crossorigin src="./assets/fotografa-B5_7pxOx.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/links-po_7KmKN.js">
   <link rel="modulepreload" crossorigin href="./assets/geo-DZXWxPZm.js">
   <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
-  <link rel="modulepreload" crossorigin href="./assets/serie-DBYaB1nu.js">
+  <link rel="modulepreload" crossorigin href="./assets/serie-CJpGFKKb.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-DZqbmke6.js">
-  <link rel="stylesheet" crossorigin href="./assets/fotografa-BXoQYQpg.css">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-eGvjJtN7.js">
+  <link rel="stylesheet" crossorigin href="./assets/fotografa-BLwEhIuE.css">
   <link rel="stylesheet" crossorigin href="./assets/style-Cm2cZx5I.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
@@ -96,7 +96,13 @@
           <input type="file" id="gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple hidden>
         </div>
         <div id="submission" hidden>
-          <p id="photo-consent">Inviando confermo di avere almeno 18 anni, di aver scattato queste foto e di autorizzarne la revisione privata, le misure e la pubblicazione di modelli e texture derivati per Cosenza3d.</p>
+          <div id="photo-consent">
+            <p data-consent="2026-12-30-serie" hidden>Ho almeno 18 anni e ho scattato queste foto. Ogni ottavo scatto di ciascuna serie resta riservato alla verifica privata. Per le altre foto autorizzo l’analisi e la pubblicazione, anche nell’app. Con <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it" target="_blank" rel="noopener noreferrer">CC0 1.0</a> rinuncio irrevocabilmente ai miei diritti d’autore nei limiti di legge. Chiunque può usare, modificare e ridistribuire queste foto, anche a fini commerciali, senza pagarmi né citarmi.</p>
+            <p data-consent="2026-12-30-verifica" hidden>Ho almeno 18 anni e ho scattato queste foto. Autorizzo Cosenza3d a conservare e usare l’intera passeggiata solo per il confronto privato con il gioco.</p>
+            <p data-consent="2026-12-28-serie" hidden>Inviando confermo di avere almeno 18 anni, di aver scattato queste foto e di autorizzarne la revisione privata, le misure e la pubblicazione di modelli e texture derivati per Cosenza3d.</p>
+            <p data-consent="zip" hidden>Lo ZIP contiene copie JPEG e un elenco con gli eventuali dati di posizione. Tienilo privato.</p>
+          </div>
+          <label class="check" id="accept-terms" hidden><input type="checkbox" id="accept-photos" aria-describedby="photo-consent" autocomplete="off"> Accetto queste condizioni per l’invio</label>
           <div class="send-settings"><label class="check" id="wifi-label"><input type="checkbox" id="wifi"> Solo con il Wi-Fi</label><a id="credit" href="./account.html" hidden></a></div>
           <button id="send" class="button primary" type="button" aria-describedby="photo-consent">Accedi per inviare</button>
         </div>
@@ -115,16 +121,17 @@
       <h2 id="legend-title">Come leggere la mappa</h2>
       <button class="text-link" autofocus>Chiudi</button>
     </form>
-    <p>I colori indicano le foto da terra in catalogo. Tocca una sagoma per scegliere l’edificio.</p>
+    <p>I colori tengono conto delle foto da terra del catalogo e dei contributi approvati. Dei contributi la mappa mostra solo i conteggi. Tocca una sagoma per scegliere l’edificio.</p>
+    <p id="photo-counts-offline" hidden>Al momento i conteggi della raccolta non sono disponibili. La mappa potrebbe indicare viste già ricevute.</p>
     <dl>
       <dt><span data-coverage="ignota">Da censire</span></dt>
       <dd>Non sappiamo ancora se le foto della zona mostrano anche questo edificio.</dd>
       <dt><span data-coverage="nessuna">Da fotografare</span></dt>
       <dd>Mancano le foto da terra. Scatta di fronte o di scorcio, cioè da un lato.</dd>
       <dt><span data-coverage="parziale">Parziale</span></dt>
-      <dd>Dell’isolato abbiamo solo una delle due viste. La scheda indica quale manca.</dd>
+      <dd>Dell’edificio o dell’isolato abbiamo solo una delle due viste. La scheda indica quale manca.</dd>
       <dt><span data-coverage="base">Viste di base</span></dt>
-      <dd>Per un luogo c’è almeno una foto da terra. Per un isolato ci sono una frontale e uno scorcio.</dd>
+      <dd>Per un luogo c’è almeno una foto da terra. Per un edificio o un isolato ci sono una frontale e uno scorcio. Dettagli, viste dall’alto e foto da classificare contano solo nel totale.</dd>
       <dt><span data-coverage="indicativa">Posizione indicativa</span></dt>
       <dd>Il cerchio tratteggiato indica un punto approssimativo. Una foto aiuta a confermarlo.</dd>
       <dt><span data-coverage="luogo">Luogo o isolato</span></dt>

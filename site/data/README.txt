@@ -56,6 +56,10 @@ Nomi e tracciati delle strade, riproiettati e semplificati con
 scripts/vie.py. La seconda lista, facoltativa, indica le vie in cui il
 sito chiede foto. ODbL 1.0.
 https://www.openstreetmap.org/copyright
+Alcuni nomi sono corretti sullo stradario ANNCSU del 1° dicembre 2026,
+Agenzia delle Entrate e Istat. Elenco in scripts/vie_correzioni.json.
+https://www.anncsu.gov.it/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 ovest.json e ovest.webp
 EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap contributors, estratto

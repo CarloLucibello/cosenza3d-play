@@ -8,14 +8,14 @@
     <link rel="icon" href="./drone.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Cosenza3d</title>
-    <script type="module" crossorigin src="./assets/gioca-JV7iEcQB.js"></script>
+    <script type="module" crossorigin src="./assets/gioca-BUgRtsgM.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
     <link rel="modulepreload" crossorigin href="./assets/three-Cl5J0B40.js">
     <link rel="modulepreload" crossorigin href="./assets/links-knjlo24S.js">
     <link rel="modulepreload" crossorigin href="./assets/geo-DjN_8OYC.js">
     <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
-    <link rel="stylesheet" crossorigin href="./assets/gioca-BYihD74M.css">
+    <link rel="stylesheet" crossorigin href="./assets/gioca-BEQl9MF5.css">
     <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -108,7 +108,7 @@
       <div class="dialog-body">
         <div class="dialog-title">
           <h2 id="title"></h2>
-          <span id="version" hidden>Versione 0.0.97</span>
+          <span id="version" hidden>Versione 0.0.98</span>
           <button id="locate" title="Parti a piedi dalla posizione attuale"><svg><use href="#i-locate"/></svg>Localizzami a piedi</button>
           <button class="icon" id="close" aria-label="Chiudi" autofocus><svg><use href="#i-x"/></svg></button>
         </div>
@@ -118,7 +118,10 @@
     </dialog>
     <div id="loading">
       <svg aria-hidden="true"><use href="#i-drone"/></svg>
-      <strong>Cosenza3d</strong>
+      <div id="loading-brand">
+        <strong>Cosenza3d</strong>
+        <span id="loading-version">Versione 0.0.98</span>
+      </div>
       <div id="loading-status">
         <span id="loading-phase" role="status">Caricamento dei dati…</span>
         <div id="loading-meter">
@@ -128,10 +131,12 @@
         <button id="loading-retry" class="primary" hidden>Riprova</button>
       </div>
       <a id="loading-home" href="./index.html?sito" hidden>Torna al sito</a>
-      <span id="loading-version">Versione 0.0.97</span>
     </div>
     <dialog id="rotate" aria-labelledby="turn-title" aria-describedby="turn-hint turn-lock">
-      <div id="turn-name"><svg aria-hidden="true"><use href="#i-drone"/></svg><strong>Cosenza3d</strong></div>
+      <div id="turn-brand">
+        <div id="turn-name"><svg aria-hidden="true"><use href="#i-drone"/></svg><strong>Cosenza3d</strong></div>
+        <span id="turn-version">Versione 0.0.98</span>
+      </div>
       <svg viewBox="0 0 84 84" aria-hidden="true">
         <path d="M12 40a31 31 0 0 1 54-19l5 6m-15-1 16 2-1-16M72 44A31 31 0 0 1 18 63l-5-6m15 1-16-2 1 16" stroke-width="3"/>
         <g transform="rotate(-32,42,42)" stroke-width="3"><rect x="20" y="30" width="44" height="24" rx="4"/><path d="M58 40v4"/></g>
@@ -140,7 +145,6 @@
       <p id="turn-hint">Per esplorare Cosenza, tieni il telefono in orizzontale.</p>
       <p id="turn-lock"></p>
       <a id="turn-home" href="./index.html?sito">Torna al sito</a>
-      <span id="turn-version">Versione 0.0.97</span>
     </dialog>
     <noscript>Attiva JavaScript per esplorare Cosenza.</noscript>
   </body>

@@ -1,4 +1,4 @@
-Cosenza3d · Centro storico, Corso Mazzini, Città 2000, via degli Stadi, Torre Alta, Vaglio Lise e Casali · 27 dicembre 2026
+Cosenza3d · Centro storico, Corso Mazzini, Città 2000, via degli Stadi, Torre Alta, Vaglio Lise, Casali e Rende · 30 dicembre 2026
 
 Coordinate locali in metri, EPSG:32633. X = E − 608550, Z = 4349660 − N.
 I file seguenti sono disponibili direttamente accanto a questo avviso.
@@ -77,10 +77,25 @@ contributors, estratto Overpass del 26 dicembre 2026 alle 21:49 UTC. Gli
 edifici già dettagliati o sostituiti dai modelli sono esclusi. Reti e alberi
 sono ritagliati per non ripetere i tile già coperti. Il contesto unisce i
 contesti esistenti con nuove sagome esterne al tile. Case, tetti e alberi dal
-LiDAR. collegamento.webp è una resa derivata da vettori e rilievo;
+LiDAR. In via Fratelli Sprovieri la sagoma e l’altezza di 35 m di
+collegamento-sprovieri vengono da © OpenStreetMap contributors, way 1040642403,
+estratto Overpass del 30 dicembre 2026, ODbL 1.0. Altezza senza riscontro LiDAR.
+collegamento.webp è una resa derivata da vettori e rilievo;
 collegamento.bin contiene quote assolute in decimetri, int16 little endian,
 835×775 campioni a 5 m. Preparazione con scripts/collegamento.py, usando le
 tavole LiDAR e il parquet EUBUCCO presenti nella cache locale.
+
+Correzioni degli edifici nel centro, a ovest, nella fascia intermedia, a nord e a Rende
+Per tredici sagome i tagli fra corpi di altezze diverse seguono il LiDAR
+e le viste aeree del catalogo. Le sagome osm- con il numero della way
+vengono da © OpenStreetMap contributors, estratto Overpass del 30 dicembre
+2026, ODbL 1.0. Contorni riproiettati, semplificati e ritagliati contro le
+case conservate. Il capannone palermo-ovest segue il rilievo. Dove manca
+il dato laser le altezze sono stimate, salvo le misure di fonte indicata.
+Planetario Giovan Battista Amico, altezza di 19,95 m e riferimenti per il
+modello realizzato a mano dal progetto dello Studio Monestiroli.
+https://monestiroli.it/071-2/
+Metodo, fonti ed eccezioni in docs/edifici.md.
 
 nord.json, nord.webp e nord.bin
 Zona nord, tile X −2300…750 m, Z −4660…−2560 m, con edifici e reti a nord di

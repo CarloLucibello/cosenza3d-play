@@ -7,15 +7,15 @@
   <meta name="description" content="Scatta o scegli le foto di un palazzo o di una strada di Cosenza e inviale per aiutare a ricostruire la città in 3D.">
   <link rel="icon" href="./drone.svg">
   <title>Fotografa la città — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/fotografa-BfepyMff.js"></script>
+  <script type="module" crossorigin src="./assets/fotografa-9uzSfnOG.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
   <link rel="modulepreload" crossorigin href="./assets/raccolta-C5of1E_V.js">
   <link rel="modulepreload" crossorigin href="./assets/links-knjlo24S.js">
   <link rel="modulepreload" crossorigin href="./assets/geo-DjN_8OYC.js">
   <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
-  <link rel="modulepreload" crossorigin href="./assets/serie-PRXAe1rT.js">
+  <link rel="modulepreload" crossorigin href="./assets/serie-DBYaB1nu.js">
   <link rel="stylesheet" crossorigin href="./assets/raccolta-QQ3AgqQf.css">
-  <link rel="stylesheet" crossorigin href="./assets/fotografa-CBbI2_mx.css">
+  <link rel="stylesheet" crossorigin href="./assets/fotografa-YZ5a-x0O.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -75,6 +75,10 @@
           <button type="button" data-mode="strada" aria-pressed="false">Strada</button>
           <button type="button" data-mode="rilievo" aria-pressed="false" hidden>Rilievo</button>
         </div>
+        <div id="street-check" hidden>
+          <label class="check"><input type="checkbox" id="reserve-street" aria-describedby="street-check-help"> Riserva la passeggiata alla verifica</label>
+          <p id="street-check-help">Tutti gli scatti serviranno solo per confrontare il gioco con la strada reale. Scegli prima di scattare.</p>
+        </div>
         <div class="capture-actions" id="capture-actions">
           <button id="open-camera" class="button primary" type="button" disabled>
             <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -94,7 +98,7 @@
         <section id="thanks" tabindex="-1" aria-labelledby="thanks-title" hidden>
           <h2 id="thanks-title"></h2>
           <p id="thanks-codes"></p>
-          <p>Una persona controlla le foto. Quando entrano nel gioco lo vedi in «I miei contributi».</p>
+          <p id="thanks-note"></p>
           <div class="actions"><button type="button" id="again" class="button primary">Fotografa ancora</button><a class="button secondary" href="./account.html">I miei contributi</a></div>
         </section>
         <div class="capture-foot"><button type="button" id="discard" class="text-link" hidden>Scarta</button><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy ↗</a></div>

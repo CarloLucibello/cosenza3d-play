@@ -240,6 +240,31 @@ CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 Ritaglio e rettifica prospettica di un campo di facciata di circa 1,6 × 1,55 m;
 ricampionato a 256 × 248 px e sfumato sui bordi. Usato soltanto sul timpano.
 
+Campioni delle facciate e dei pavimenti da Wikimedia Commons.
+Ritaglio, rettifica, compensazione di luce e colore e ricampionamento.
+Le tavole derivate seguono le licenze delle fotografie di origine.
+Maschere e parametri in scripts/materiali/centro.mjs, bilotti.mjs e rende.mjs.
+
+duomo-conci.webp e duomo-legno.webp — Portale del Duomo.
+Sailko, 15 febbraio 2023. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Cosenza,_duomo,_esterno,_facciata_del_xiii_secolo,_portale_01.jpg
+
+rendano-fregi.webp — Teatro Alfonso Rendano.
+Benjamin Smith, 8 marzo 2026. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Cosenza_-_Teatro_Comunale.jpg
+
+bilotti-lastre.webp, bilotti-cubetti.webp e bilotti-ceramica.webp — Piazza Carlo Bilotti.
+Benjamin Smith, 8 marzo 2026. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Cosenza_-_Piazza_Carlo_Bilotti.jpg
+
+rende-municipio.webp — Municipio di Rende.
+Salvatore Migliari, 25 settembre 2011. CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+https://commons.wikimedia.org/wiki/File:Municipio_-_panoramio_%284%29.jpg
+
+rende-travertino.webp e rende-fascia.webp — San Carlo Borromeo a Rende.
+Fernando Santopaolo, foto caricata il 16 aprile 2016. Dominio pubblico
+https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Carlo_Borromeo_%28Rende%29.jpg
+
 kennedy.webp — laterizi, pannelli, architravi e bordi delle logge di Piazza Kennedy.
 Benjamin Smith, Cosenza - Piazza Kennedy - 2.jpg, 8 marzo 2026
 https://commons.wikimedia.org/wiki/File:Cosenza_-_Piazza_Kennedy_-_2.jpg

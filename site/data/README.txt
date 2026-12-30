@@ -43,6 +43,15 @@ Allineamento locale, esclusione dei bordi e filtro delle ombre.
 Epoca e aspetto di ogni singola casa sono ricostruzioni del progetto.
 Metodo e correzioni in docs/edifici.md e scripts/profili_correzioni.json.
 
+Controllo delle sagome in pianta
+Cartografia catastale © Agenzia delle Entrate, CC BY 4.0.
+Campiture dei fabbricati ricavate dal WMS del 30 dicembre 2026 e particelle
+GML del 22 settembre 2026 riproiettate per il confronto in docs/catasto/.
+I dati catastali servono solo alla verifica esterna al gioco.
+https://agenziaentrate.gov.it/portale/schede/fabbricatiterreni/consultazione-cartografia-catastale/servizio-consultazione-cartografia
+https://agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale
+https://creativecommons.org/licenses/by/4.0/
+
 network.json, city.webp, corso.webp e valley.webp
 © OpenStreetMap contributors, estratti Overpass del 26 dicembre 2026.
 Strade riproiettate con larghezze stimate. Livello dei fiumi, briglie, muri

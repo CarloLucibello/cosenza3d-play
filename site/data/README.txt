@@ -50,6 +50,13 @@ Alcune botteghe e insegne di Corso Telesio sono ricostruite dalle foto.
 Gli arredi e le altre botteghe sono indicativi. Fonti in docs/places/corso-telesio.md.
 https://www.openstreetmap.org/copyright
 
+vie.json e richieste-foto.json
+© OpenStreetMap contributors, estratto Overpass del 30 dicembre 2026.
+Nomi e tracciati delle strade, riproiettati e semplificati con
+scripts/vie.py. La seconda lista, facoltativa, indica le vie in cui il
+sito chiede foto. ODbL 1.0.
+https://www.openstreetmap.org/copyright
+
 ovest.json e ovest.webp
 EUBUCCO v0.2, Calabria ITF6, e © OpenStreetMap contributors, estratto
 Overpass del 26 dicembre 2026. Case, altezze, tetti e alberi dal LiDAR,

@@ -7,15 +7,16 @@
   <meta name="description" content="Scatta o scegli le foto di un palazzo o di una strada di Cosenza e inviale per aiutare a ricostruire la città in 3D.">
   <link rel="icon" href="./drone.svg">
   <title>Fotografa la città — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/fotografa-9uzSfnOG.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-C5of1E_V.js">
-  <link rel="modulepreload" crossorigin href="./assets/links-knjlo24S.js">
-  <link rel="modulepreload" crossorigin href="./assets/geo-DjN_8OYC.js">
+  <script type="module" crossorigin src="./assets/fotografa-CV3MsugX.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/links-po_7KmKN.js">
+  <link rel="modulepreload" crossorigin href="./assets/geo-DZXWxPZm.js">
   <link rel="modulepreload" crossorigin href="./assets/gps-CEH0fPxO.js">
   <link rel="modulepreload" crossorigin href="./assets/serie-DBYaB1nu.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-QQ3AgqQf.css">
-  <link rel="stylesheet" crossorigin href="./assets/fotografa-YZ5a-x0O.css">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+  <link rel="modulepreload" crossorigin href="./assets/raccolta-DZqbmke6.js">
+  <link rel="stylesheet" crossorigin href="./assets/fotografa-BXoQYQpg.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-Cm2cZx5I.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -32,29 +33,33 @@
   <header class="site-header">
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="36" height="36" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html#mappa">Atlante</a><a href="./account.html" id="photo-account" hidden>Accedi</a></nav>
+      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./crediti.html">Crediti</a><a href="./account.html" id="photo-account" hidden>Accedi</a></nav>
     </div>
   </header>
   <main>
-    <section class="street-map" aria-label="Scegli un palazzo">
-      <canvas id="photo-map" tabindex="0" aria-label="Mappa di Cosenza. Trascina o usa le frecce. Tocca un edificio oppure premi Invio per sceglierlo al centro."></canvas>
-      <span class="reticle" aria-hidden="true"></span>
-      <div class="map-north" aria-hidden="true">N<br>▲</div>
-      <button id="locate" class="button secondary" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
-        <span>La mia posizione</span>
+    <section class="photo-map-panel" aria-label="Copertura fotografica">
+      <div class="street-map">
+        <canvas id="photo-map" tabindex="0" aria-describedby="photo-legend" aria-label="Mappa di Cosenza. Trascina o usa le frecce. Tocca una sagoma per scegliere un edificio o un pallino per leggere la scheda del luogo. Con Invio scegli al centro."></canvas>
+        <span class="reticle" aria-hidden="true"></span>
+        <div class="map-north" aria-hidden="true">N<br>▲</div>
+        <button id="locate" class="button secondary" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
+          <span>La mia posizione</span>
+        </button>
+        <div class="zoom"><button id="zoom-in" type="button" aria-label="Ingrandisci">+</button><button id="zoom-out" type="button" aria-label="Riduci">−</button></div>
+        <span id="photo-scale"></span>
+        <small><a href="./crediti.html" target="_blank" rel="noopener">EUBUCCO · © OpenStreetMap</a></small>
+      </div>
+      <button id="photo-legend" type="button" aria-haspopup="dialog" aria-controls="legend-guide" aria-labelledby="legend-action" hidden>
+        <span id="legend-action">Come leggere la mappa</span>
       </button>
-      <div class="zoom"><button id="zoom-in" type="button" aria-label="Ingrandisci">+</button><button id="zoom-out" type="button" aria-label="Riduci">−</button></div>
-      <span id="photo-scale"></span>
-      <span id="map-legend"><i aria-hidden="true"></i>Servono foto</span>
-      <small><a href="./crediti.html" target="_blank" rel="noopener">EUBUCCO · © OpenStreetMap</a></small>
     </section>
     <section class="capture-panel" aria-labelledby="capture-title">
       <div class="capture-controls" id="controls">
         <p id="kicker" class="eyebrow">Cosenza · Raccolta fotografica</p>
         <h1 id="capture-title">Fotografa la città</h1>
         <p id="tip">Inquadra un palazzo, dal portone al tetto.</p>
-        <div id="place-card" hidden><strong id="place-name"></strong><span id="place-missing"></span><small id="place-note"></small></div>
+        <div id="place-card" hidden><strong id="place-name"></strong><span id="place-missing"></span><small id="place-approved"></small><small id="place-note"></small><div id="place-sources" hidden></div></div>
         <div id="street-card" hidden><strong>Servono foto in queste vie</strong><div></div></div>
         <p id="capture-status" role="status"></p>
         <noscript>Attiva JavaScript per scattare e scegliere le foto.</noscript>
@@ -105,6 +110,34 @@
       </div>
     </section>
   </main>
+  <dialog id="legend-guide" aria-labelledby="legend-title">
+    <form method="dialog">
+      <h2 id="legend-title">Come leggere la mappa</h2>
+      <button class="text-link" autofocus>Chiudi</button>
+    </form>
+    <p>I colori indicano le foto da terra in catalogo. Tocca una sagoma per scegliere l’edificio.</p>
+    <dl>
+      <dt><span data-coverage="ignota">Da censire</span></dt>
+      <dd>Non sappiamo ancora se le foto della zona mostrano anche questo edificio.</dd>
+      <dt><span data-coverage="nessuna">Da fotografare</span></dt>
+      <dd>Mancano le foto da terra. Scatta di fronte o di scorcio, cioè da un lato.</dd>
+      <dt><span data-coverage="parziale">Parziale</span></dt>
+      <dd>Dell’isolato abbiamo solo una delle due viste. La scheda indica quale manca.</dd>
+      <dt><span data-coverage="base">Viste di base</span></dt>
+      <dd>Per un luogo c’è almeno una foto da terra. Per un isolato ci sono una frontale e uno scorcio.</dd>
+      <dt><span data-coverage="indicativa">Posizione indicativa</span></dt>
+      <dd>Il cerchio tratteggiato indica un punto approssimativo. Una foto aiuta a confermarlo.</dd>
+      <dt><span data-coverage="luogo">Luogo o isolato</span></dt>
+      <dd>Tocca il pallino per vedere cosa manca. Il numero indica quante schede ci sono in quel punto.</dd>
+      <dt><span data-coverage="via">Via richiesta</span></dt>
+      <dd>Il tratteggio arancione indica una priorità. Sono utili anche le foto delle altre vie.</dd>
+    </dl>
+  </dialog>
+  <dialog id="map-coverage" aria-labelledby="map-coverage-title">
+    <h2 id="map-coverage-title">Copertura fotografica</h2>
+    <div id="coverage-places"></div>
+    <form method="dialog"><button class="button secondary" autofocus>Chiudi</button></form>
+  </dialog>
   <dialog id="camera" aria-label="Fotocamera">
     <video id="finder" playsinline muted autoplay></video>
     <div class="camera-head"><span id="camera-mode"></span><button type="button" id="stop-camera">Fine</button></div>

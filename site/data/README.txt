@@ -144,7 +144,7 @@ blocchi. I file di partenza restano pubblicati perché chi lo desidera possa riu
 Preparazione con scripts/citta.mjs, vedi docs/blocchi.md. Le scritte usano i caratteri
 Gelasio, Arimo e Tinos, SIL Open Font License 1.1.
 
-atlante-web.json (generato alla build del sito)
+mappa-foto.json (generato alla build del sito)
 Sagome degli edifici e tracciati di strade e fiumi dagli stessi dati
 EUBUCCO e OpenStreetMap, ODbL 1.0. Posizioni dei soggetti, conteggi,
 riferimenti, fonti e licenze delle fotografie dal catalogo in

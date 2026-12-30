@@ -1,1 +1,0 @@
-const e="cosenza3d-bozza";function s(){try{return sessionStorage.getItem(e)!==null}catch{return!1}}function r(t){sessionStorage.setItem(e,JSON.stringify(t))}function a(){try{const t=sessionStorage.getItem(e);return sessionStorage.removeItem(e),t?JSON.parse(t):null}catch{return null}}export{s as h,r as s,a as t};

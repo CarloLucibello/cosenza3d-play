@@ -13,11 +13,12 @@
     const installed = navigator.standalone || matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches
     if (game || (installed && !query.has('sito'))) location.replace('./gioca.html' + location.search + location.hash)
   </script>
-  <script type="module" crossorigin src="./assets/preload-helper-DMGCcr4D.js"></script>
-  <script type="module" crossorigin src="./assets/raccolta-C5of1E_V.js"></script>
-  <script type="module" crossorigin src="./assets/link-account-C2waaONO.js"></script>
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/preload-helper-PPVm8Dsz.js"></script>
+  <script type="module" crossorigin src="./assets/raccolta-DZqbmke6.js"></script>
+  <script type="module" crossorigin src="./assets/link-account-Lwgq0P54.js"></script>
   <script type="module" crossorigin src="./assets/schermo-intero-BrtvrA0z.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-QQ3AgqQf.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-Cm2cZx5I.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -36,7 +37,7 @@
     <div class="shell site-nav">
       <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
       <nav aria-label="Navigazione del sito">
-        <a href="./gioca.html">Gioca</a><a href="./contribuisci.html">Contribuisci</a><a data-account-link href="./account.html" hidden>Accedi</a>
+        <a href="./gioca.html">Gioca</a><a href="./fotografa.html">Fotografa</a><a data-account-link href="./account.html" hidden>Accedi</a>
       </nav>
     </div>
   </header>
@@ -49,7 +50,7 @@
         <p>Vola sopra i tetti, passeggia per i vicoli e ritrova i luoghi che conosci. Le tue osservazioni e fotografie ci aiutano a renderli più fedeli alla realtà.</p>
         <div class="actions">
           <a class="button primary" href="./gioca.html">Gioca <span aria-hidden="true">→</span></a>
-          <a class="button on-photo" href="./contribuisci.html">Contribuisci <span aria-hidden="true">↗</span></a>
+          <a class="button on-photo" href="./fotografa.html">Fotografa la città <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero-note">23,1 km² esplorabili · Volo libero e passeggiata · Dal browser</p>
       </div>
@@ -109,12 +110,10 @@
         <div>
           <h2>Conosci bene Cosenza?</h2>
           <p>Terreno e molte altezze vengono da rilievi laser, mentre numerose facciate, botteghe e dettagli sono ancora approssimati. Ogni riferimento dal territorio può migliorare la ricostruzione.</p>
-          <a class="button primary" href="./contribuisci.html">Scopri come contribuire <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="./fotografa.html">Scopri dove servono foto <span aria-hidden="true">→</span></a>
         </div>
         <div class="contribution-links">
-          <a href="./contribuisci.html#mappa"><strong>Dove servono foto</strong><span>Consulta i riferimenti per zona e scegli un edificio da fotografare.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
-          <a href="./fotografa.html"><strong>Fotografa la città</strong><span>Riprendi un palazzo o una strada, anche dalla galleria.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
-          <a href="./segnala.html"><strong>Hai trovato qualcosa da correggere?</strong><span>Segnala una facciata, una strada, un problema di gioco o una tua idea.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/CarloLucibello/cosenza3d-play/issues"><strong>Issue su GitHub</strong><span>Proponi una correzione, descrivi un problema di gioco o condividi un’idea.</span><span class="link-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -124,6 +123,6 @@
       <a class="text-link" href="./crediti.html">Fonti e crediti <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./crediti.html">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span><span>Versione 0.0.107</span></div></footer>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./crediti.html">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span><span>Versione 0.0.108</span></div></footer>
 </body>
 </html>

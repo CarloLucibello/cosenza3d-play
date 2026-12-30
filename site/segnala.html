@@ -2,22 +2,20 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#172731">
-  <meta name="description" content="Segnala un errore o un’idea per la ricostruzione di Cosenza3d.">
-  <link rel="icon" href="./drone.svg">
-  <title>Segnala — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/segnala-D-wLWVUe.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-C5of1E_V.js">
-  <link rel="modulepreload" crossorigin href="./assets/links-knjlo24S.js">
-  <link rel="modulepreload" crossorigin href="./assets/bozza-aYTJKOtr.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-QQ3AgqQf.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apri le issue pubbliche di Cosenza3d su GitHub.">
+  <meta name="robots" content="noindex">
+  <title>Issue di Cosenza3d</title>
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/links-po_7KmKN.js"></script>
+  <script type="module" crossorigin src="./assets/bozza-BexD-BSA.js"></script>
+  <script type="module" crossorigin src="./assets/rimandi-Buh-FfYx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-Cm2cZx5I.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Segnala — Cosenza3d">
-  <meta property="og:description" content="Segnala un errore o un’idea per la ricostruzione di Cosenza3d.">
+  <meta property="og:title" content="Issue di Cosenza3d">
+  <meta property="og:description" content="Apri le issue pubbliche di Cosenza3d su GitHub.">
   <meta property="og:url" content="https://carlolucibello.github.io/cosenza3d-play/segnala.html">
   <meta property="og:image" content="https://carlolucibello.github.io/cosenza3d-play/anteprima.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,70 +24,13 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip" href="#main">Vai al contenuto</a>
-  <header class="site-header">
-    <div class="shell site-nav">
-      <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="true">Contribuisci</a><a id="report-account" href="./account.html" hidden>Accedi</a></nav>
+  <main class="shell section">
+    <h1>Issue di Cosenza3d</h1>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/CarloLucibello/cosenza3d-play/issues">Apri le issue su GitHub</a>
+      <a id="legacy-download" class="button secondary" download="cosenza3d-segnalazione.txt" hidden>Scarica la tua bozza</a>
     </div>
-  </header>
-  <main id="main" class="shell section report-page">
-    <header class="page-heading"><div><h1>Segnala un errore o un’idea</h1><p>Indica cosa possiamo migliorare. Basta una descrizione del luogo e del particolare che hai notato.</p></div></header>
-    <div class="report-layout">
-      <form class="report-form" id="report-form">
-        <div class="draft-notice" id="report-offline">La raccolta online è in preparazione. Puoi già preparare la segnalazione e scaricarla sul tuo dispositivo, o copiarne il testo, da condividere con chi lavora al progetto.</div>
-        <p id="report-online" class="photo-note" hidden>Puoi inviare la segnalazione come ospite o con un account. Se accedi prima, il testo resta in questa scheda del browser.</p>
-        <fieldset id="report-fields" class="report-fields" aria-label="Dati della segnalazione" disabled>
-        <label for="report-kind">Che cosa vuoi segnalare?</label>
-        <select id="report-kind" name="tipo">
-          <option value="ricostruzione">Correzione della ricostruzione</option>
-          <option value="tecnico">Problema tecnico</option>
-          <option value="suggerimento">Suggerimento</option>
-        </select>
-        <label for="report-place">Luogo <span class="muted">(facoltativo)</span></label>
-        <input id="report-place" name="luogo" type="text" maxlength="160" placeholder="Es. Corso Mazzini, angolo con via Piave">
-        <label for="report-description">Descrizione</label>
-        <textarea id="report-description" name="descrizione" rows="4" required maxlength="4000" placeholder="Descrivi cosa andrebbe corretto o migliorato."></textarea>
-        <label for="report-source">Link a un riferimento <span class="muted">(facoltativo)</span></label>
-        <input id="report-source" name="fonte" type="url" maxlength="1000" placeholder="https://…">
-        <p id="report-data-link" class="photo-note muted" hidden><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Informativa sulla privacy ↗</a></p>
-        <div class="actions">
-          <button type="submit" class="button primary" id="send-report" hidden>Invia segnalazione</button>
-          <button type="submit" class="button primary" id="download-report">Scarica segnalazione <span aria-hidden="true">↓</span></button>
-          <button type="button" class="button secondary" id="copy-report">Copia testo</button>
-        </div>
-        </fieldset>
-        <noscript><p>Attiva JavaScript per preparare la segnalazione.</p></noscript>
-        <p id="report-status" class="site-status" role="status"></p>
-      </form>
-      <section id="report-confirmation" class="report-form" tabindex="-1" aria-labelledby="receipt-heading" hidden>
-        <h2 id="receipt-heading">Segnalazione ricevuta</h2>
-        <p>Codice di conferma <strong id="report-code"></strong></p>
-        <div class="actions">
-          <a class="button primary" href="./segnala.html">Nuova segnalazione</a>
-          <a class="text-link" id="receipt-account" href="./account.html" hidden>I miei contributi</a>
-        </div>
-      </section>
-      <aside class="report-aside">
-        <section id="report-view" hidden>
-          <h2>Vista allegata</h2>
-          <p id="view-description"></p>
-          <a class="text-link" id="view-link" href="./gioca.html">Vedi nel gioco <span aria-hidden="true">↗</span></a>
-          <button id="remove-view" class="text-link" type="button">Rimuovi la vista</button>
-        </section>
-        <section>
-          <h2>Hai una foto di questo posto?</h2>
-          <p>Scatta mentre cammini o scegli le foto dalla galleria: ti guidiamo passo passo.</p>
-          <a id="report-photo" href="./fotografa.html" class="text-link">Fotografa la città <span aria-hidden="true">→</span></a>
-        </section>
-        <section>
-          <h2>Indica il punto esatto</h2>
-          <p>Nel gioco, apri <strong>Pausa → Segnala qui</strong> per allegare la posizione e la direzione dello sguardo.</p>
-          <a href="./contribuisci.html#mappa" class="text-link">Apri la mappa fotografica <span aria-hidden="true">→</span></a>
-        </section>
-      </aside>
-    </div>
+    <a class="text-link" href="./fotografa.html">Fotografa la città</a>
   </main>
-  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./crediti.html">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
 </body>
 </html>

@@ -1,0 +1,3 @@
+import{b as i,g as n}from"./links-po_7KmKN.js";const c="https://carlolucibello.github.io/cosenza3d-play/",l="https://github.com/CarloLucibello/cosenza3d-play/issues";function p(){try{const e=JSON.parse(sessionStorage.getItem("cosenza3d-bozza")??"null");if(typeof e?.description!="string"||!e.description.trim())return null;const s=typeof e.place=="string"?e.place.trim():"",o=typeof e.source=="string"?e.source.trim():"",t=new URLSearchParams(typeof e.query=="string"?e.query:""),r=i(t);return[s,e.description.trim(),o,r&&new URL(n(r,t.has("piedi")),c).href].filter(Boolean).join(`
+
+`)}catch{return null}}export{l as p,p as r};

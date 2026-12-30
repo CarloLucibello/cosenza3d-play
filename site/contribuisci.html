@@ -2,23 +2,20 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#172731">
-  <meta name="description" content="Aiuta a ricostruire Cosenza in 3D: scopri quali luoghi fotografare, fotografa la città o segnala un errore.">
-  <link rel="icon" href="./drone.svg">
-  <title>Contribuisci — Cosenza3d</title>
-  <script type="module" crossorigin src="./assets/contribuisci-BaUCW5VI.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DMGCcr4D.js">
-  <link rel="modulepreload" crossorigin href="./assets/raccolta-C5of1E_V.js">
-  <link rel="modulepreload" crossorigin href="./assets/links-knjlo24S.js">
-  <link rel="modulepreload" crossorigin href="./assets/link-account-C2waaONO.js">
-  <link rel="modulepreload" crossorigin href="./assets/schermo-intero-BrtvrA0z.js">
-  <link rel="stylesheet" crossorigin href="./assets/raccolta-QQ3AgqQf.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta la copertura fotografica e contribuisci da Fotografa la città.">
+  <meta name="robots" content="noindex">
+  <title>Fotografa la città — Cosenza3d</title>
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/links-po_7KmKN.js"></script>
+  <script type="module" crossorigin src="./assets/bozza-BexD-BSA.js"></script>
+  <script type="module" crossorigin src="./assets/rimandi-Buh-FfYx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-Cm2cZx5I.css">
   <meta property="og:site_name" content="Cosenza3d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Contribuisci — Cosenza3d">
-  <meta property="og:description" content="Aiuta a ricostruire Cosenza in 3D: scopri quali luoghi fotografare, fotografa la città o segnala un errore.">
+  <meta property="og:title" content="Fotografa la città — Cosenza3d">
+  <meta property="og:description" content="Consulta la copertura fotografica e contribuisci da Fotografa la città.">
   <meta property="og:url" content="https://carlolucibello.github.io/cosenza3d-play/contribuisci.html">
   <meta property="og:image" content="https://carlolucibello.github.io/cosenza3d-play/anteprima.jpg">
   <meta property="og:image:width" content="1200">
@@ -27,65 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip" href="#main">Vai al contenuto</a>
-  <header class="site-header">
-    <div class="shell site-nav">
-      <a class="brand" href="./index.html?sito" aria-label="Cosenza3d, home"><img src="./drone.svg" width="38" height="38" alt=""><span>Cosenza<b>3d</b></span></a>
-      <nav aria-label="Navigazione del sito"><a href="./gioca.html">Gioca</a><a href="./contribuisci.html" aria-current="page">Contribuisci</a><a data-account-link href="./account.html" hidden>Accedi</a></nav>
-    </div>
-  </header>
-  <main id="main" class="shell section atlas-page">
-    <header class="page-heading"><div><h1>Contribuisci</h1><p>Aiutaci a rendere la ricostruzione più fedele alla città. Da dove vuoi cominciare?</p></div></header>
-    <div class="contribution-links contribution-ways">
-      <a href="#mappa"><strong>Trova cosa fotografare</strong><span>Scegli sulla mappa un luogo che ha bisogno di foto.</span><span class="link-arrow" aria-hidden="true">↓</span></a>
-      <a href="./fotografa.html"><strong>Fotografa la città</strong><span>Scatta mentre cammini o scegli più foto dalla galleria.</span><span class="link-arrow" aria-hidden="true">→</span></a>
-      <a href="./segnala.html"><strong>Segnala un errore o un’idea</strong><span>Una facciata, una strada, un problema di gioco.</span><span class="link-arrow" aria-hidden="true">→</span></a>
-    </div>
-    <header class="map-heading" id="mappa"><h2>Mappa fotografica</h2><p>Scegli un settore per consultare le foto e scoprire che cosa manca nella ricostruzione.</p></header>
-    <div id="atlas-loading" role="status">Caricamento dei riferimenti…</div>
-    <section id="atlas-app" hidden aria-label="Atlante fotografico di Cosenza">
-      <div class="atlas-stats" id="atlas-stats" aria-label="Copertura del catalogo"></div>
-      <div class="atlas-layout">
-        <div class="atlas-left">
-          <div class="atlas-toolbar">
-            <label class="sector-picker">Settore<select id="sector-select"><option value="">Tutta la città</option></select></label>
-            <div class="atlas-toggles">
-              <label class="check"><input id="missing-only" type="checkbox"> Dove servono foto</label>
-              <label class="check"><input id="show-shots" type="checkbox"> Punti di scatto</label>
-            </div>
-          </div>
-          <div id="map-legend" class="map-legend"></div>
-          <div class="map-frame" id="map-frame">
-            <svg id="map-drawing" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g id="water-layer"></g><g id="building-layer"></g><g id="road-layer"></g><g id="block-layer"></g>
-            </svg>
-            <div id="map-sectors" aria-label="Seleziona un settore"></div>
-            <div id="map-pins" aria-label="Seleziona un luogo" hidden></div>
-            <div id="map-shot-pins" role="group" aria-label="Seleziona un punto di scatto" hidden></div>
-            <div class="map-north" aria-hidden="true">N<br>▲</div>
-            <div class="map-scale" id="map-scale" aria-hidden="true"></div>
-          </div>
-          <p class="map-note" id="map-description">I numeri indicano le foto frontali e di scorcio dei soggetti localizzati in ciascun settore. Tocca un riquadro per ingrandire la zona.</p>
-          <p class="map-credit">↑ Nord · Edifici EUBUCCO v0.2 · Strade e fiumi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="./crediti.html">Fonti e licenze</a></p>
-        </div>
-        <section class="atlas-panel" id="atlas-panel" aria-label="Riferimenti della zona" aria-live="polite"></section>
-      </div>
-      <details class="unlocated" id="unlocated"><summary>Luoghi da localizzare con precisione <span id="unlocated-count"></span></summary><div id="unlocated-places"></div></details>
-    </section>
-    <noscript><p>Per consultare la mappa, attiva JavaScript.</p></noscript>
-    <a class="text-link" id="repository-link" hidden>Contribuisci al codice su GitHub ↗</a>
-    <section class="guide-section" id="come-fotografare">
-      <h2>Come fotografare la città</h2>
-      <div class="guide-grid">
-        <article><h3>Tutto il palazzo</h3><p>Inquadra l’edificio intero, dal portone al tetto, e riprendilo da più angoli. Evita volti, targhe e interni.</p></article>
-        <article><h3>Luce diffusa, niente zoom</h3><p>Scatta con luce diffusa, a 1×, senza zoom né filtri.</p></article>
-        <article><h3>Originali dalla galleria</h3><p>Dalla galleria scegli le foto originali, non quelle ricevute da WhatsApp.</p></article>
-      </div>
-      <div class="actions">
-        <a class="button primary" href="./fotografa.html">Fotografa la città <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
+  <main class="shell section">
+    <p>La mappa e la raccolta sono in <a class="text-link" href="./fotografa.html">Fotografa la città</a>.</p>
   </main>
-  <footer class="site-footer"><div class="shell"><a class="brand" href="./index.html?sito"><img src="./drone.svg" width="30" height="30" alt="">Cosenza<b>3d</b></a><a href="./crediti.html">Fonti e crediti</a><span>Ricostruzione indipendente di Cosenza</span></div></footer>
 </body>
 </html>

@@ -12,8 +12,13 @@ Colori dei tetti ricavati dall'ortofoto AGEA 2024, voli del 23 e 29 giugno
 2024: mediana dentro ogni sagoma, con correzione della tinta.
 © AGEA, https://geoportale.agea.gov.it/
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Colori di alcuni muri letti dalle foto di Pianopera, Sailko e Benjamin Smith
-su Wikimedia Commons, CC BY-SA 4.0. Elenco in scripts/colori_muri.json.
+Colori di alcuni muri letti dalle foto di Pianopera, Sailko, Benjamin Smith,
+Superchilum e M&A (CC BY-SA 4.0), Sharon Hahn Darlin (CC BY 2.0), Salvatore
+Migliari e ancora Sailko (CC BY 3.0) su Wikimedia Commons, da tre foto di
+QuiCosenza e da una di gianclaudio curia su Flickr.
+Elenco in scripts/colori_muri.json.
+Le tinte degli altri muri sono stime: seguono le frequenze contate sulle foto del
+catalogo in docs/riferimenti/, con metodo in docs/prospetti.md.
 
 Identificazione di due facciate nel centro storico
 Piazza Valdesi, Agenzia del Demanio, fascicolo CSD0003, pagina 2.
@@ -302,3 +307,27 @@ Foto e tavola derivata distribuite con licenza CC BY 2.0
 https://creativecommons.org/licenses/by/2.0/
 Cinque campioni ritagliati, rettificati e ricomposti dopo la compensazione
 della luce e del colore con scripts/seta.mjs.
+
+gaetano.webp — portale, porta, mosaico, muri scrostati e cartello di San Gaetano.
+Superchilum, Chiesa di San Gaetano, Cosenza 01, 02 e 04, 1 maggio 2022
+https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gaetano,_Cosenza_01.jpg
+https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gaetano,_Cosenza_02.jpg
+https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gaetano,_Cosenza_04.jpg
+Foto e tavola derivata distribuite con licenza CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Ritagli raddrizzati dalla posa misurata di ogni foto, con compensazione della luce.
+Tenda, pianta e cartelli tolti dal muro con scripts/materiali/gaetano.mjs.
+
+castello.webp, castello-muro.webp e castello-intonaco.webp — muri del Castello.
+Superchilum, Castello Normanno-Svevo, Cosenza 36, 120 e 138, 1 maggio 2022
+https://commons.wikimedia.org/wiki/File:Castello_Normanno-Svevo_Cosenza_36.jpg
+https://commons.wikimedia.org/wiki/File:Castello_Normanno-Svevo_Cosenza_120.jpg
+https://commons.wikimedia.org/wiki/File:Castello_Normanno-Svevo_Cosenza_138.jpg
+Benjamin Smith, Castello Normanno-Svevo (Cosenza), 8 marzo 2026
+https://commons.wikimedia.org/wiki/File:Cosenza_-_Castello_Normanno-Svevo_-_2.jpg
+Foto e tavole derivate distribuite con licenza CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Fronte nord, corte, ruderi e due facce della torre raddrizzati dalla posa misurata
+di ogni foto, con compensazione della luce e del colore. Muratura e intonaco ripetuti
+su 5 e 8 m, con bordi ricuciti. Passerella, albero e pergola tolti dai muri con
+scripts/materiali/castello.mjs.

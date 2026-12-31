@@ -219,7 +219,7 @@ jobs:
       - name: Avvisa chi ha contribuito
         working-directory: game
         env:
-          SITO: https://carlolucibello.github.io/cosenza3d-play/
+          SITO: https://www.cosenza3d.it/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: |

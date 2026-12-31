@@ -19,12 +19,20 @@ La seconda forma ripubblica anche senza novità, per esempio dopo aver cambiato 
 - **Commit che non si costruisce.** Riceve l’etichetta `fallito-<commit>` e non viene ritentato, salvo con `forza=true`.
 - **Workflow sospeso.** Dopo 60 giorni senza attività nel repository GitHub spegne i workflow programmati: si riattivano dalla scheda **Actions**.
 
+## Controllo della raccolta
+
+Ogni sei ore il workflow [Controlla la raccolta](.github/workflows/controlla-raccolta.yml) interroga il database e la funzione delle foto, così Supabase non sospende il progetto per inattività, e riprova le email di avviso non partite. Fallisce anche se l’ultimo backup registrato ha più di 48 ore.
+
+```sh
+gh workflow run controlla-raccolta.yml -R CarloLucibello/cosenza3d-play
+```
+
 ## Che cosa serve
 
 | Tipo | Nome |
 |---|---|
 | Secret | `COSENZA3D_SOURCE_DEPLOY_KEY`: chiave SSH di deploy del repository del codice, in sola lettura |
 | Variabili | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROVIDERS`, `VITE_PRIVACY_BASI`, `VITE_PRIVACY_CONSERVAZIONE`, `VITE_PRIVACY_FORNITORI`, `VITE_PRIVACY_TRASFERIMENTI` |
-| Variabile facoltativa | `VITE_TURNSTILE_SITE_KEY` |
+| Variabili facoltative | `VITE_TURNSTILE_SITE_KEY`, `RACCOLTA_ULTIMO_BACKUP` (la scrive la copia giornaliera) |
 
 Finché mancano il secret o `VITE_SUPABASE_PUBLISHABLE_KEY` il workflow non pubblica nulla.

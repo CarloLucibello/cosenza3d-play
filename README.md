@@ -1,6 +1,6 @@
 # Cosenza3d
 
-[Gioca a Cosenza3d nel browser](https://carlolucibello.github.io/cosenza3d-play/)
+[Gioca a Cosenza3d nel browser](https://www.cosenza3d.it/)
 
 Questo repository pubblica il gioco. Il codice sta in un repository privato.
 

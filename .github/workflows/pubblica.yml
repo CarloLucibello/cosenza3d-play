@@ -1,0 +1,226 @@
+name: Pubblica il gioco
+
+# Il codice sta in un repository privato e questi log sono pubblici: l'output di tutto ciò che lo tocca va in /dev/null.
+# Mai aggiungere pull_request o pull_request_target.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: Ripubblica anche se nulla è cambiato e ritenta un commit che non si è costruito
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/**']
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SORGENTE: git@github.com:CarloLucibello/Cosenza3d.git
+  # La chiave resta in memoria, e solo per la durata del passo che la riceve in CHIAVE.
+  APRI_CHIAVE: |
+    eval "$(ssh-agent -s)" > /dev/null
+    trap 'ssh-agent -k > /dev/null' EXIT
+    printf '%s\n' "$CHIAVE" | tr -d '\r' | ssh-add -q - > /dev/null 2>&1 || { echo '::error::Fallito il passo: chiave di lettura non valida'; exit 1; }
+    echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/known_hosts"
+    export GIT_SSH_COMMAND="ssh -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts -o StrictHostKeyChecking=yes"
+
+jobs:
+  controlla:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pubblica: ${{ steps.confronta.outputs.pubblica }}
+      sha: ${{ steps.confronta.outputs.sha }}
+      versione: ${{ steps.confronta.outputs.versione }}
+    steps:
+      - name: Confronta il codice con l'ultima pubblicazione
+        id: confronta
+        env:
+          CHIAVE: ${{ secrets.COSENZA3D_SOURCE_DEPLOY_KEY }}
+          CHIAVE_PUBBLICABILE: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          FORZA: ${{ inputs.forza }}
+        run: |
+          # Senza, uscirebbe un sito privo della raccolta delle foto, oppure un errore ogni 15 minuti.
+          if [[ -z $CHIAVE || -z $CHIAVE_PUBBLICABILE ]]; then
+            echo '::warning::Mancano il secret COSENZA3D_SOURCE_DEPLOY_KEY o le variabili VITE_*: non pubblico (vedi README).'
+            echo pubblica=no >> "$GITHUB_OUTPUT"
+            exit
+          fi
+          eval "$APRI_CHIAVE"
+          sha=$(git ls-remote "$SORGENTE" refs/heads/main 2> /dev/null | cut -f1) && [[ -n $sha ]] ||
+            { echo '::error::Fallito il passo: lettura del codice'; exit 1; }
+          corto=${sha:0:7}
+
+          git clone -q --bare --single-branch --filter=tree:0 "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/storia"
+          cd "$RUNNER_TEMP/storia"
+          versione=0.0.$(($(git rev-list --count HEAD) + 1))
+          ultimo=$(git log -1 -E --author='github-actions\[bot\]' --grep='^Pubblica Cosenza3d v[0-9.]+ da [0-9a-f]+$' --format=%s)
+          pubblicato=${ultimo##* }
+
+          pubblica=si
+          if [[ $FORZA != true ]]; then
+            if [[ -n $pubblicato && $sha == "$pubblicato"* ]]; then
+              pubblica=no
+              echo "Nulla di nuovo: $corto è già pubblicato."
+            elif [[ -n $(git tag -l "fallito-$corto") ]]; then
+              pubblica=no
+              echo "::warning::$corto non si è costruito: non lo ritento (vedi README)."
+            fi
+          fi
+          { echo "pubblica=$pubblica"; echo "sha=$sha"; echo "versione=$versione"; } >> "$GITHUB_OUTPUT"
+
+  costruisci:
+    needs: controlla
+    if: needs.controlla.outputs.pubblica == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      rotto: ${{ steps.prepara.outputs.rotto || steps.build.outputs.rotto }}
+    steps:
+      - name: Scarica il codice
+        env:
+          CHIAVE: ${{ secrets.COSENZA3D_SOURCE_DEPLOY_KEY }}
+          SHA: ${{ needs.controlla.outputs.sha }}
+        run: |
+          eval "$APRI_CHIAVE"
+          {
+            git init -q game &&
+              git -C game fetch -q --depth 1 "$SORGENTE" "$SHA" &&
+              git -C game checkout -q --detach FETCH_HEAD
+          } > /dev/null 2>&1 || { echo '::error::Fallito il passo: scaricamento del codice'; exit 1; }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Installa le dipendenze e calcola l'impronta della città
+        id: prepara
+        working-directory: game
+        run: |
+          fallito() { echo rotto=si >> "$GITHUB_OUTPUT"; echo "::error::Fallito il passo: $1"; exit 1; }
+          timeout 10m npm ci > /dev/null 2>&1 || fallito 'npm ci'
+          impronta=$(node scripts/citta.mjs --impronta 2> /dev/null) && [[ $impronta =~ ^[0-9a-f]{16}$ ]] || fallito 'impronta della città'
+          echo "impronta=$impronta" >> "$GITHUB_OUTPUT"
+      # La città costruita finisce tutta nel sito pubblico, quindi può stare nella cache di un repository pubblico.
+      - uses: actions/cache@v6
+        with:
+          path: game/.cache/citta
+          key: citta-${{ runner.os }}-${{ steps.prepara.outputs.impronta }}
+      - name: Costruisci il gioco
+        id: build
+        working-directory: game
+        env:
+          VITE_VERSION: ${{ needs.controlla.outputs.versione }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROVIDERS: ${{ vars.VITE_SUPABASE_PROVIDERS }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_PRIVACY_BASI: ${{ vars.VITE_PRIVACY_BASI }}
+          VITE_PRIVACY_CONSERVAZIONE: ${{ vars.VITE_PRIVACY_CONSERVAZIONE }}
+          VITE_PRIVACY_FORNITORI: ${{ vars.VITE_PRIVACY_FORNITORI }}
+          VITE_PRIVACY_TRASFERIMENTI: ${{ vars.VITE_PRIVACY_TRASFERIMENTI }}
+        run: |
+          if ! timeout 30m npm run build > /dev/null 2>&1; then
+            echo rotto=si >> "$GITHUB_OUTPUT"
+            echo '::error::Fallito il passo: npm run build'
+            exit 1
+          fi
+          cp LICENSE dist/LICENSE
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: game/dist
+
+  # Segna il commit che non si costruisce, per non ritentarlo a ogni giro.
+  segna:
+    needs: [controlla, costruisci]
+    if: failure() && needs.costruisci.outputs.rotto == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Etichetta il commit che non si è costruito
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.controlla.outputs.sha }}
+        run: |
+          etichetta=tags/fallito-${SHA:0:7}
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$etichetta" -f "sha=$GITHUB_SHA" > /dev/null 2>&1 ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/$etichetta" > /dev/null
+
+  pubblica:
+    needs: [controlla, costruisci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Un commit vuoto per ogni pubblicazione: il suo numero è la versione, il messaggio dice da quale codice.
+  registra:
+    needs: [controlla, pubblica]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: .github
+      - name: Registra la versione
+        env:
+          SHA: ${{ needs.controlla.outputs.sha }}
+          VERSIONE: ${{ needs.controlla.outputs.versione }}
+        run: |
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree 'HEAD^{tree}' -p HEAD -m "Pubblica Cosenza3d v$VERSIONE da ${SHA:0:7}")
+          git push -q --atomic origin "$commit:refs/heads/main" "$commit:refs/tags/v$VERSIONE"
+
+  avvisa:
+    needs: [controlla, pubblica]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Scarica gli avvisi
+        env:
+          CHIAVE: ${{ secrets.COSENZA3D_SOURCE_DEPLOY_KEY }}
+          SHA: ${{ needs.controlla.outputs.sha }}
+        run: |
+          eval "$APRI_CHIAVE"
+          {
+            git init -q game &&
+              git -C game remote add origin "$SORGENTE" &&
+              git -C game sparse-checkout set --no-cone /scripts/raccolta/ /public/data/contributi-usati.json &&
+              git -C game fetch -q --depth 1 --filter=blob:none origin "$SHA" &&
+              git -C game checkout -q --detach FETCH_HEAD
+          } > /dev/null 2>&1 || { echo '::error::Fallito il passo: scaricamento degli avvisi'; exit 1; }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Avvisa chi ha contribuito
+        working-directory: game
+        env:
+          SITO: https://carlolucibello.github.io/cosenza3d-play/
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node scripts/raccolta/avvisa.mjs > /dev/null 2>&1 || { echo '::error::Fallito il passo: avvisi a chi ha contribuito'; exit 1; }

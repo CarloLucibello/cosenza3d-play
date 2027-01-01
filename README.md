@@ -2,7 +2,7 @@
 
 [Gioca a Cosenza3d nel browser](https://www.cosenza3d.it/)
 
-Questo repository pubblica il gioco. Il codice sta in un repository privato.
+Questo repository pubblica il gioco. Il codice e il modello 3D della città sono in [Cosenza3d](https://github.com/CarloLucibello/Cosenza3d).
 
 ## Come si pubblica
 
